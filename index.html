@@ -11,8 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/diana.webp" type="image/webp">
-  <link rel="stylesheet" href="css/style.css?v=114">
+  <link rel="stylesheet" href="css/style.css?v=115">
   <link rel="stylesheet" href="css/grow.css?v=4">
+  <link rel="stylesheet" href="css/about.css?v=2">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -318,11 +319,92 @@
         <p class="g-cta__note">Telegram @thisisdi · перші 10 розборів - безкоштовно</p>
       </div>
     </section>
+
+    <!-- ===== Фінальний блок: офер, про мене, послуги, вартість, форма, контакти (тексти - content/finalnyi-blok.md, затверджено) ===== -->
+    <section class="ab" id="about" aria-labelledby="about-title">
+      <header class="ab__head">
+        <h2 class="ab__title" id="about-title"><span class="ab__l">Маєш ідею?</span> <span class="ab__l">Давай дамо їй <em>форму</em>.</span></h2>
+        <p class="ab__lead">Напиши в&nbsp;двох реченнях&nbsp;- відповім і&nbsp;підкажу, з&nbsp;чого почати.</p>
+      </header>
+
+      <div class="ab__grid">
+        <div class="ab__main">
+          <!-- маленьке «про мене» -->
+          <article class="ab-me">
+            <div class="ab-me__photo"><img src="assets/diana.webp" alt="Діана" width="1100" height="1650" loading="lazy"></div>
+            <div class="ab-me__text">
+              <p class="label ab-me__name">Діана · digital designer</p>
+              <p class="ab-me__quote">Між «було б класно» і&nbsp;«ось це воно» є&nbsp;я.</p>
+              <p class="ab-me__p"><b>Я та, хто спершу питає «а навіщо?», а&nbsp;вже потім «а&nbsp;якого кольору?».</b></p>
+              <p class="ab-me__p">Два роки в&nbsp;UX/UI, більше 10&nbsp;років досвіду роботи з&nbsp;людьми і&nbsp;ще трохи в&nbsp;психології. Тому сайт для мене&nbsp;- не картинка, а&nbsp;розмова з&nbsp;людиною, яка вагається. Спершу розбираюсь, як це має працювати, потім&nbsp;- як виглядати. Від першої думки до&nbsp;запуску все в&nbsp;одних руках.</p>
+            </div>
+          </article>
+
+          <!-- що роблю -->
+          <div class="ab-do">
+            <ul class="ab-do__list" role="list">
+              <li>Сайти під ключ</li><li>Лендинги</li><li>Квізи й калькулятори</li><li>Telegram-боти</li><li>Вебзастосунки</li><li>Інтерактиви, що чіпляють</li>
+            </ul>
+            <p class="ab-do__ready"><b>Готово до реклами:</b> SEO, аналітика, швидкість, мобільна версія, заявки в&nbsp;Telegram, домен і&nbsp;запуск.</p>
+          </div>
+
+          <!-- як складається вартість -->
+          <div class="ab-cost">
+            <h3 class="ab-cost__title">Скільки коштує? Залежить від трьох речей</h3>
+            <ol class="ab-cost__list" role="list">
+              <li><span class="ab-cost__n" aria-hidden="true">1</span><b>Що робимо.</b> Лендинг, сайт на&nbsp;кілька сторінок, застосунок чи щось інше?</li>
+              <li><span class="ab-cost__n" aria-hidden="true">2</span><b>Що вже є.</b> Тексти, фото, логотип&nbsp;- чи все з&nbsp;нуля?</li>
+              <li><span class="ab-cost__n" aria-hidden="true">3</span><b>Що всередині.</b> Квіз, калькулятор, інтерактив, бот?</li>
+            </ol>
+            <p class="ab-cost__note">Точну суму назву після розбору ідеї&nbsp;- він безкоштовний для перших&nbsp;10.</p>
+          </div>
+        </div>
+
+        <aside class="ab__side">
+          <!-- форма: заявка йде в Telegram (адреса обробника - data-endpoint) -->
+          <form class="ab-form" data-endpoint="" novalidate>
+            <p class="ab-form__badge"><i aria-hidden="true"></i>Перші 10&nbsp;- «Форма для твоєї ідеї» безкоштовно</p>
+            <h3 class="ab-form__title">Розкажи ідею в&nbsp;двох реченнях</h3>
+            <label class="ab-field">
+              <span class="ab-field__label">Що за ідея?</span>
+              <textarea name="idea" rows="3" maxlength="1000" required placeholder="Хочу сайт для студії пілатесу, щоб записувались онлайн"></textarea>
+            </label>
+            <label class="ab-field">
+              <span class="ab-field__label">Як тобі відповісти?</span>
+              <input name="contact" type="text" maxlength="120" required autocomplete="off" placeholder="@нік у Telegram або телефон">
+            </label>
+            <label class="ab-hp" aria-hidden="true">Не заповнюй це поле <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+            <button class="btn btn--primary ab-form__btn" type="submit">
+              <span class="btn__label">Надіслати ідею</span>
+              <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.8 3.5c.7.5 1.7.1 1.9-.8l3.1-15.3c.2-1-.8-1.8-1.7-1.4Zm-3.4 4-8 7.2-.3 3.3-1.4-4.4 9.2-6.3c.4-.3.8.1.5.2Z"/></svg></span>
+            </button>
+            <p class="ab-form__note">Відповідаю в&nbsp;Telegram протягом дня. Ні до&nbsp;чого не зобов'язує.</p>
+            <p class="ab-form__msg" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <!-- контакти -->
+          <div class="ab-contacts">
+            <a class="ab-tg" href="https://t.me/thisisdi" target="_blank" rel="noopener">
+              <span class="ab-tg__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.8 3.5c.7.5 1.7.1 1.9-.8l3.1-15.3c.2-1-.8-1.8-1.7-1.4Zm-3.4 4-8 7.2-.3 3.3-1.4-4.4 9.2-6.3c.4-.3.8.1.5.2Z"/></svg></span>
+              <span>Написати в&nbsp;Telegram · <b>@thisisdi</b></span>
+            </a>
+            <p class="ab-soc">
+              <a href="https://www.instagram.com/didi.ods/" target="_blank" rel="noopener">Instagram</a> ·
+              <a href="https://www.threads.net/@didi.ods" target="_blank" rel="noopener">Threads</a> @didi.ods
+            </p>
+            <p class="ab-sticker">Беру тільки те, що зроблю добре. Якщо задача не моя&nbsp;- скажу одразу.</p>
+          </div>
+        </aside>
+      </div>
+
+      <p class="ab-hire">Шукаєте дизайнера в&nbsp;команду? Портфоліо ви вже бачили&nbsp;- <a href="https://t.me/thisisdi" target="_blank" rel="noopener">напишіть, поговоримо</a>.</p>
+    </section>
   </main>
 
-  <script src="js/cases.js?v=3" defer></script>
+  <script src="js/cases.js?v=4" defer></script>
   <script src="js/bugs.js?v=4" defer></script>
   <script src="js/main.js?v=114" defer></script>
   <script src="js/grow.js?v=3" defer></script>
+  <script src="js/about.js?v=2" defer></script>
 </body>
 </html>

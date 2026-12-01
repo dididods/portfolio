@@ -57,6 +57,7 @@
         ['Майстриня сама вирішує, кому запропонувати вільне віконце.', 'Без розсилок усім підряд.'],
       ],
       result: 'Менше листування і пропущених візитів, а клієнтки записуються самі, навіть уночі.',
+      quote: { text: 'Десять років я вела записи в нотатках - зручно, але виглядало як список покупок на Святвечір. Тепер вільний час програма шукає сама, навіть для клієнток, яким я виділяю більше часу. Це ковток повітря.', who: 'майстриня манікюру' },
       gallery: [
         { t: 'wide', src: P + 'tobi/tobi-kompozytsiia.webp', cap: 'Застосунок для клієнток і майстрині' },
         { t: 'phones', src: [P + 'tobi/tobi-klientka-1-poslugy.webp', P + 'tobi/tobi-klientka-2-data-chas.webp', P + 'tobi/tobi-zastavka-2-bant.webp'], cap: 'Запис клієнтки: послуга → дата й час' },
@@ -212,6 +213,7 @@
           ${parts}
           ${c.refused ? `<div class="cs__part"><h4>Від чого відмовилась</h4><p>${esc(c.refused)}</p></div>` : ''}
           ${c.result ? `<div class="cs__part cs__part--result"><h4>Що це дає</h4><p>${esc(c.result)}</p></div>` : ''}
+          ${c.quote ? `<figure class="cs__quote"><blockquote>«${esc(c.quote.text)}»</blockquote><figcaption>- ${esc(c.quote.who)}</figcaption></figure>` : ''}
           ${c.link ? `<a class="btn btn--ghost cs__link" href="${c.link.href}" target="_blank" rel="noopener">${esc(c.link.label)} ↗</a>` : ''}
         </div>
         <div class="cs__gallery">${(c.gallery || []).map(fig).join('')}</div>
