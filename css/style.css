@@ -1091,7 +1091,7 @@ a { color: inherit; }
 .pc__glass { position: absolute; z-index: 3; left: 7cqw; top: 0; width: 86cqw; height: auto; max-width: none; pointer-events: none; }
 [data-palette="sage"] .pc__glass { filter: brightness(.9) contrast(1.15); }
 /* пристрої - всередині колби, стоять на підставці */
-.pc__scene .pd--desk { left: 15%; right: 15%; top: 42%; transform: rotate(-2deg); }
+.pc__scene .pd--desk { left: 17%; right: 17%; top: 43%; transform: rotate(-2deg); }
 .pc__scene .pd--phone { width: 23%; right: 17%; bottom: 7%; top: auto; transform: rotate(4deg); }
 .pc__scene .pd--l { right: auto; left: 21%; bottom: 9%; width: 28%; transform: rotate(-6deg); }
 .pc__scene .pd--r { right: 20%; bottom: 6%; width: 28%; transform: rotate(5deg); }
@@ -1102,6 +1102,7 @@ a { color: inherit; }
 .pc:hover .pc__scene .pd--l { transform: rotate(-3deg) translateY(-12px); }
 .pc__tag { top: calc(124cqw + 2px); z-index: 4; }
 .pc__foot { padding-top: calc(24cqw + 16px); }
+.pc__foot .pc__go { position: static; align-self: center; }   /* стрілка - у своїй колонці, не налазить на підпис */
 
 /* службовий режим для скріншотів (?still) */
 .still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }

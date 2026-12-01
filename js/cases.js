@@ -227,18 +227,26 @@
       </div>
       <button class="cs__next" type="button" data-go="1"><span class="label">Наступний проєкт</span><b>${esc(CASES[(cur + 1) % CASES.length].name)}</b></button>`;
     dlg.scrollTop = 0;
-    if (dlg.open) playVideos();
+    watchVideos();
   };
-  /* відео вантажиться лише у відкритому вікні; при «зменшити рух» - постер і кнопки */
+  /* відео вантажиться й грає лише тоді, коли догорнули до нього (видно хоча б половину);
+     пішло з екрана - пауза, повернулись - грає далі. При «зменшити рух» - постер і кнопки */
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const playVideos = () => dlg.querySelectorAll('video').forEach((v) => {
-    v.muted = true;
-    if (still.matches) { v.controls = true; return; }
+  const vio = 'IntersectionObserver' in window ? new IntersectionObserver((ents) => ents.forEach(({ target: v, isIntersecting: on }) => {
+    if (!on || !dlg.open) { v.pause(); return; }
     v.play().catch(() => { v.controls = true; });
-  });
+  }), { threshold: 0.5 }) : null;
+  const watchVideos = () => {
+    if (vio) vio.disconnect();
+    dlg.querySelectorAll('video').forEach((v) => {
+      v.muted = true;
+      if (still.matches) { v.controls = true; return; }
+      if (vio) vio.observe(v); else if (dlg.open) v.play().catch(() => { v.controls = true; });
+    });
+  };
   const open = (i) => {
     render(i);
-    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('cs-open'); playVideos(); }
+    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('cs-open'); }
   };
   const close = () => { dlg.classList.add('is-closing'); setTimeout(() => { dlg.close(); dlg.classList.remove('is-closing'); }, 260); };
   dlg.addEventListener('close', () => { document.documentElement.classList.remove('cs-open'); dlg.querySelectorAll('video').forEach((v) => v.pause()); });
