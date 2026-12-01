@@ -18,11 +18,13 @@
       result: 'Бриф був короткий, а сайт відповідає на головний страх: що доведеться переробляти. Розмова з шефом починається одразу по суті.',
       link: { href: 'https://dididods.github.io/zaklady-pid-kliuch/', label: 'Відкрити сайт' },
       gallery: [
-        { t: 'wide', src: P + 'zaklady/zaklady-blok-hero.webp', cap: 'Перший екран: 12 закладів на підносі' },
-        { t: 'phones', src: [P + 'zaklady/zaklady-phone-1.webp', P + 'zaklady/zaklady-phone-2.webp', P + 'zaklady/zaklady-phone-3.webp'], cap: 'Мобільна версія' },
-        { t: 'wide', src: P + 'zaklady/zaklady-blok-komu.webp', cap: '«З чого ви починаєте?» - чотири ситуації' },
-        { t: 'wide', src: P + 'zaklady/zaklady-blok-vartist.webp', cap: 'Калькулятор вартості замість «залиште телефон»' },
-        { t: 'wide', src: P + 'zaklady/zaklady-blok-etapy.webp', cap: 'Етапи відкриття' },
+        { t: 'video', src: P + 'zaklady/zaklady-intro.mp4', poster: P + 'zaklady/zaklady-intro-poster.webp', cap: 'Перший екран: заклади на підносі обертаються, на кожен можна натиснути' },
+        { t: 'wide', src: P + 'zaklady/zaklady-v-komu.webp', cap: '«З чого ви починаєте?» - чотири ситуації, людина впізнає себе' },
+        { t: 'phones', src: [P + 'zaklady/zaklady-t-hero.webp', P + 'zaklady/zaklady-t-komu.webp', P + 'zaklady/zaklady-t-kalkuliator.webp'], cap: 'Мобільна версія' },
+        { t: 'wide', src: P + 'zaklady/zaklady-v-shef.webp', cap: 'Спершу шеф - людина, яка відповідає за результат' },
+        { t: 'pair', src: [P + 'zaklady/zaklady-v-shary-1.webp', P + 'zaklady/zaklady-v-shary-2.webp'], cap: 'Послуги шарами: від приміщення до запуску заклад «добудовується»' },
+        { t: 'wide', src: P + 'zaklady/zaklady-v-kalkuliator.webp', cap: 'Калькулятор: площа, формат і послуги - ще до дзвінка' },
+        { t: 'wide', src: P + 'zaklady/zaklady-v-zayavka.webp', cap: 'Заявка починається з вибору закладу' },
       ],
     },
     {
@@ -39,11 +41,12 @@
       result: 'Людина довіряє ще до розмови і приходить із заявкою, де вже видно, що в неї не так.',
       link: { href: 'https://dididods.github.io/clearbook/', label: 'Відкрити сайт' },
       gallery: [
-        { t: 'wide', src: P + 'finansy/finansy-blok-hero.webp', cap: 'Перший екран' },
-        { t: 'wide', src: P + 'finansy/finansy-blok-who.webp', cap: 'Вхід за ситуацією: ФОП, ТОВ, зміни' },
-        { t: 'phones', src: [P + 'finansy/finansy-phone-1.webp', P + 'finansy/finansy-phone-2.webp', P + 'finansy/finansy-phone-3.webp'], cap: 'Мобільна версія' },
-        { t: 'wide', src: P + 'finansy/finansy-blok-calendar.webp', cap: 'Податковий календар - користь ще до розмови' },
-        { t: 'wide', src: P + 'finansy/finansy-blok-pick.webp', cap: 'Квіз з «індексом ясності»' },
+        { t: 'video', src: P + 'finansy/finansy-intro.mp4', poster: P + 'finansy/finansy-intro-poster.webp', cap: 'Перший екран: знак «C» збирається з хаосу в порядок' },
+        { t: 'wide', src: P + 'finansy/finansy-v-who.webp', cap: 'Вхід за ситуацією: ФОП, ТОВ, зміни - болі словами клієнта' },
+        { t: 'wide', src: P + 'finansy/finansy-v-kviz.webp', cap: 'Квіз з «індексом ясності» замість «замовити»' },
+        { t: 'phones', src: [P + 'finansy/finansy-t-hero.webp', P + 'finansy/finansy-t-kviz.webp', P + 'finansy/finansy-t-kalendar.webp'], cap: 'Мобільна версія' },
+        { t: 'wide', src: P + 'finansy/finansy-v-kalendar.webp', cap: 'Податковий календар рахує дні до платежу' },
+        { t: 'wide', src: P + 'finansy/finansy-v-stil.webp', cap: '«Робочий стіл до і після»: повзунок прибирає хаос' },
       ],
     },
     {
@@ -95,10 +98,11 @@
       ],
       result: 'Записуються ті, хто вагався, а тариф «з подругою» продає два місця.',
       gallery: [
-        { t: 'wide', src: P + 'buket/buket-blok-hero.webp', cap: 'Перший екран: три сумніви закриті одразу' },
-        { t: 'phones', src: [P + 'buket/buket-phone-1.webp', P + 'buket/buket-phone-2.webp', P + 'buket/buket-phone-3.webp'], cap: 'Мобільна версія' },
-        { t: 'wide', src: P + 'buket/buket-blok-1.webp', cap: 'Програма як хід заняття' },
-        { t: 'wide', src: P + 'buket/buket-blok-2.webp', cap: 'Хто веде і що вже зібрали' },
+        { t: 'video', src: P + 'buket/buket-intro.mp4', poster: P + 'buket/buket-intro-poster.webp', cap: 'Перший екран: три сумніви закриті одразу' },
+        { t: 'wide', src: P + 'buket/buket-v-programa.webp', cap: 'Програма як хід заняття' },
+        { t: 'phones', src: [P + 'buket/buket-t-hero.webp', P + 'buket/buket-t-maisterka.webp', P + 'buket/buket-t-taryfy.webp'], cap: 'Мобільна версія' },
+        { t: 'wide', src: P + 'buket/buket-v-taryfy.webp', cap: 'Тарифи за ситуацією: «Спробувати», «З подругою», «Подарунок»' },
+        { t: 'wide', src: P + 'buket/buket-v-maisterka.webp', cap: 'Хто веде' },
       ],
     },
     {
@@ -113,10 +117,11 @@
       ],
       result: 'Короткий шлях від ціни до заявки і окремий вхід («6 порад») для тих, хто ще думає.',
       gallery: [
-        { t: 'wide', src: P + 'chystota/chystota-blok-hero.webp', cap: 'Перший екран' },
-        { t: 'wide', src: P + 'chystota/chystota-blok-1.webp', cap: 'Ціни одразу після першого екрана' },
-        { t: 'phones', src: [P + 'chystota/chystota-phone-1.webp', P + 'chystota/chystota-phone-2.webp', P + 'chystota/chystota-phone-3.webp'], cap: 'Мобільна версія' },
-        { t: 'wide', src: P + 'chystota/chystota-blok-3.webp', cap: 'Обличчя клінерів перед формою' },
+        { t: 'wide', src: P + 'chystota/chystota-v-hero.webp', cap: 'Перший екран' },
+        { t: 'wide', src: P + 'chystota/chystota-v-ciny.webp', cap: 'Ціни одразу після першого екрана' },
+        { t: 'phones', src: [P + 'chystota/chystota-t-hero.webp', P + 'chystota/chystota-t-ciny.webp', P + 'chystota/chystota-t-klinery.webp'], cap: 'Мобільна версія' },
+        { t: 'wide', src: P + 'chystota/chystota-v-do-pislia.webp', cap: 'Повзунок «до/після» замість «прибираємо якісно»' },
+        { t: 'wide', src: P + 'chystota/chystota-v-klinery.webp', cap: 'Обличчя клінерів перед формою' },
       ],
     },
     {
@@ -132,8 +137,8 @@
       gallery: [
         { t: 'wide', src: P + 'gaid/gaid-rozvorot-1.webp', cap: 'Розворот гайду' },
         { t: 'wide', src: P + 'gaid/gaid-rozvorot-2.webp', cap: 'Інструкція замість лекції' },
-        { t: 'pair', src: [P + 'gaid/gaid-storinka-00.webp', P + 'gaid/gaid-storinka-02.webp'], cap: 'Обкладинка і перші сторінки' },
-        { t: 'wide', src: P + 'gaid/gaid-storinka-03.webp', cap: '' },
+        { t: 'pair', src: [P + 'gaid/gaid-storinka-00.webp', P + 'gaid/gaid-storinka-01.webp'], cap: 'Обкладинка і перша сторінка' },
+        { t: 'pair', src: [P + 'gaid/gaid-storinka-02.webp', P + 'gaid/gaid-storinka-03.webp'], cap: 'Як подивитись → що це означає' },
       ],
     },
     {
@@ -185,7 +190,7 @@
     const cap = g.cap ? `<figcaption>${esc(g.cap)}</figcaption>` : '';
     if (g.t === 'phones') return `<figure class="cs-g cs-g--phones">${g.src.map((s) => `<span class="cs-phone"><img src="${s}" alt="" loading="lazy"></span>`).join('')}${cap}</figure>`;
     if (g.t === 'pair') return `<figure class="cs-g cs-g--pair">${g.src.map((s) => `<span class="cs-shot"><img src="${s}" alt="" loading="lazy"></span>`).join('')}${cap}</figure>`;
-    if (g.t === 'video') return `<figure class="cs-g"><span class="cs-shot"><video src="${g.src}" autoplay muted loop playsinline></video></span>${cap}</figure>`;
+    if (g.t === 'video') return `<figure class="cs-g"><span class="cs-shot"><video src="${g.src}"${g.poster ? ` poster="${g.poster}"` : ''} width="1280" height="600" muted loop playsinline preload="none"></video></span>${cap}</figure>`;
     return `<figure class="cs-g"><span class="cs-shot"><img src="${g.src}" alt="" loading="lazy"></span>${cap}</figure>`;
   };
   const render = (i) => {
@@ -220,13 +225,21 @@
       </div>
       <button class="cs__next" type="button" data-go="1"><span class="label">Наступний проєкт</span><b>${esc(CASES[(cur + 1) % CASES.length].name)}</b></button>`;
     dlg.scrollTop = 0;
+    if (dlg.open) playVideos();
   };
+  /* відео вантажиться лише у відкритому вікні; при «зменшити рух» - постер і кнопки */
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const playVideos = () => dlg.querySelectorAll('video').forEach((v) => {
+    v.muted = true;
+    if (still.matches) { v.controls = true; return; }
+    v.play().catch(() => { v.controls = true; });
+  });
   const open = (i) => {
     render(i);
-    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('cs-open'); }
+    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('cs-open'); playVideos(); }
   };
   const close = () => { dlg.classList.add('is-closing'); setTimeout(() => { dlg.close(); dlg.classList.remove('is-closing'); }, 260); };
-  dlg.addEventListener('close', () => document.documentElement.classList.remove('cs-open'));
+  dlg.addEventListener('close', () => { document.documentElement.classList.remove('cs-open'); dlg.querySelectorAll('video').forEach((v) => v.pause()); });
   dlg.addEventListener('click', (e) => {
     const go = e.target.closest('[data-go]');
     if (go) { render(cur + Number(go.dataset.go)); return; }
