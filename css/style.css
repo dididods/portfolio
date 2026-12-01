@@ -1079,6 +1079,30 @@ a { color: inherit; }
 /* телефон: пальма в правому верхньому куті - 30% */
 @media (max-width: 959px) { .hero__depth .fg-c1 { opacity: .12 !important; } }   /* було 30%, менше на 60% */
 
+/* ---------- Колби Діани (1.12): справжнє скло + темно-зелена підставка, всередині екрани проєкту ---------- */
+/* розміри в cqw (ширина картки): скло 86cqw x 124cqw, нижній край скла = 124cqw, підставка під ним */
+.pc__dome { aspect-ratio: auto; width: 86cqw; height: 124cqw; margin-left: 7cqw; background: none; box-shadow: none; overflow: hidden;
+  border-radius: 50% 50% 6px 6px / 36% 36% 6px 6px; }
+.pc__glow { background: radial-gradient(62% 50% at 50% 74%, color-mix(in srgb, var(--c) 60%, transparent), transparent 72%); }
+.pc::before { display: none; }
+.pc__base { position: absolute; z-index: 1; left: -4.5cqw; top: 105cqw; width: 109cqw; height: auto; max-width: none; pointer-events: none;
+  filter: drop-shadow(0 18px 18px rgba(0,0,0,.45)); }
+.pc__scene { z-index: 2; aspect-ratio: auto; height: 124cqw; }
+.pc__glass { position: absolute; z-index: 3; left: 7cqw; top: 0; width: 86cqw; height: auto; max-width: none; pointer-events: none; }
+[data-palette="sage"] .pc__glass { filter: brightness(.9) contrast(1.15); }
+/* пристрої - всередині колби, стоять на підставці */
+.pc__scene .pd--desk { left: 15%; right: 15%; top: 42%; transform: rotate(-2deg); }
+.pc__scene .pd--phone { width: 23%; right: 17%; bottom: 7%; top: auto; transform: rotate(4deg); }
+.pc__scene .pd--l { right: auto; left: 21%; bottom: 9%; width: 28%; transform: rotate(-6deg); }
+.pc__scene .pd--r { right: 20%; bottom: 6%; width: 28%; transform: rotate(5deg); }
+.pc__scene .pd--spread { left: 13%; right: 13%; top: 52%; transform: rotate(-4deg); }
+.pc__scene .pd--card { width: 40%; right: 16%; bottom: 9%; transform: rotate(4deg); }
+.pc:hover .pc__scene .pd--desk, .pc:hover .pc__scene .pd--spread { transform: rotate(-1deg) translateY(-8px) scale(1.02); }
+.pc:hover .pc__scene .pd--phone, .pc:hover .pc__scene .pd--card { transform: rotate(1deg) translateY(-12px); }
+.pc:hover .pc__scene .pd--l { transform: rotate(-3deg) translateY(-12px); }
+.pc__tag { top: calc(124cqw + 2px); z-index: 4; }
+.pc__foot { padding-top: calc(24cqw + 16px); }
+
 /* службовий режим для скріншотів (?still) */
 .still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
 .still .tag, .still .frame-sel, .still .pen, .still .wfx-pts circle { opacity: 1; }

@@ -18,7 +18,7 @@
       result: 'Бриф був короткий, а сайт відповідає на головний страх: що доведеться переробляти. Розмова з шефом починається одразу по суті.',
       link: { href: 'https://dididods.github.io/zaklady-pid-kliuch/', label: 'Відкрити сайт' },
       gallery: [
-        { t: 'video', src: P + 'zaklady/zaklady-intro.mp4', poster: P + 'zaklady/zaklady-intro-poster.webp', cap: 'Перший екран: заклади на підносі обертаються, на кожен можна натиснути' },
+        { t: 'video', src: P + 'zaklady/zaklady-intro.mp4', poster: P + 'zaklady/zaklady-intro-poster.webp', cap: 'Перший екран: клош піднімається - і заклади подано на підносі, на кожен можна натиснути' },
         { t: 'wide', src: P + 'zaklady/zaklady-v-komu.webp', cap: '«З чого ви починаєте?» - чотири ситуації, людина впізнає себе' },
         { t: 'phones', src: [P + 'zaklady/zaklady-t-hero.webp', P + 'zaklady/zaklady-t-komu.webp', P + 'zaklady/zaklady-t-kalkuliator.webp'], cap: 'Мобільна версія' },
         { t: 'wide', src: P + 'zaklady/zaklady-v-shef.webp', cap: 'Спершу шеф - людина, яка відповідає за результат' },
@@ -170,8 +170,10 @@
   };
   grid.innerHTML = CASES.map((c, i) => `
     <button class="pc" type="button" data-i="${i}" style="--c:${c.color}" aria-label="Відкрити проєкт «${esc(c.name)}»">
-      <span class="pc__dome" aria-hidden="true"><span class="pc__glow"></span><span class="pc__panes"></span><span class="pc__sheen"></span></span>
+      <span class="pc__dome" aria-hidden="true"><span class="pc__glow"></span></span>
+      <img class="pc__base" src="assets/projects/jar-base.webp" alt="" width="800" height="318" loading="lazy">
       <span class="pc__scene" aria-hidden="true">${scene(c.show)}</span>
+      <img class="pc__glass" src="assets/projects/jar-glass.webp" alt="" width="760" height="1096" loading="lazy">
       <span class="pc__tag" aria-hidden="true"><span class="pc__tag-h">Вид · ${esc(c.type)}</span><span class="pc__latin">${esc(c.latin)}</span></span>
       <span class="pc__foot">
         <span class="pc__name">${esc(c.name)}</span>
