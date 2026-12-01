@@ -10,10 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/diana.webp" type="image/webp">
-  <link rel="stylesheet" href="css/style.css?v=115">
+  <link rel="preload" as="image" href="assets/diana.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="script" href="js/main.js?v=115">
+  <link rel="stylesheet" href="css/style.css?v=116">
   <link rel="stylesheet" href="css/grow.css?v=4">
   <link rel="stylesheet" href="css/about.css?v=2">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -220,9 +224,9 @@
       <div class="pj-reveal">
         <div class="pj-stage">
           <div class="pj-inside">
-            <img class="pj-leaf l1" src="assets/3d/d-pinkpalm-3.webp" alt="" aria-hidden="true">
-            <img class="pj-leaf l2" src="assets/3d/monstera-b.webp" alt="" aria-hidden="true">
-            <img class="pj-leaf l3" src="assets/3d/a-sage.webp" alt="" aria-hidden="true">
+            <img class="pj-leaf l1" src="assets/3d/d-pinkpalm-3.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img class="pj-leaf l2" src="assets/3d/monstera-b.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
+            <img class="pj-leaf l3" src="assets/3d/a-sage.webp" loading="lazy" decoding="async" alt="" aria-hidden="true">
             <div class="pj-head">
               <h2 class="pj-head__title" id="projects-title">Проєкти</h2>
               <p class="pj-head__lead">Не лише як виглядає,<br class="br-m"> а й <em>чому саме так</em></p>
@@ -401,10 +405,11 @@
     </section>
   </main>
 
+  <!-- main.js першим: він показує перший екран (відкладені скрипти виконуються по черзі) -->
+  <script src="js/main.js?v=115" defer></script>
   <script src="js/cases.js?v=4" defer></script>
-  <script src="js/bugs.js?v=4" defer></script>
-  <script src="js/main.js?v=114" defer></script>
   <script src="js/grow.js?v=3" defer></script>
   <script src="js/about.js?v=2" defer></script>
+  <script src="js/bugs.js?v=4" defer></script>
 </body>
 </html>

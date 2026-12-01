@@ -315,10 +315,6 @@
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5));
     }, { passive: true });
-  } else {
-    addEventListener('scroll', () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => set(0, -Math.min(scrollY / innerHeight, 1) * 1.2));
-    }, { passive: true });
   }
+  /* телефон: паралакс від прокрутки прибрано (1.12) - листя за фото мерехтіло, бо перемальовувалось на кожен кадр */
 })();
