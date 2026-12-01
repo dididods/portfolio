@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="uk" data-palette="orchid">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Діана - digital designer · Оранжерея ідей</title>
+  <meta name="description" content="Діана, digital designer. Ідеям потрібна форма. Проєктую сайти й цифрові продукти для тих, хто запускається або росте.">
+  <meta name="theme-color" content="#0E2219">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/diana.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css?v=114">
+  <link rel="stylesheet" href="css/grow.css?v=4">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+  <!-- спільні SVG: градієнти листя -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="cCal"><path d="M0 0 C26 -44 104 -72 170 -60 C214 -51 240 -20 248 0 C238 24 206 56 158 63 C98 72 26 46 0 0Z"/></clipPath>
+      <filter id="fBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+      <linearGradient id="gLeafGrad" x1="0" y1="0" x2=".35" y2="1">
+        <stop offset="0" stop-color="var(--rose-a)" stop-opacity=".95"/>
+        <stop offset=".5" stop-color="var(--rose-b)" stop-opacity="0"/>
+        <stop offset="1" stop-color="var(--rose-deep)" stop-opacity=".85"/>
+      </linearGradient>
+      <linearGradient id="gSage" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="var(--sage-a)"/><stop offset=".6" stop-color="var(--sage-b)"/><stop offset="1" stop-color="var(--sage-c)"/></linearGradient>
+      <radialGradient id="gCoin" cx=".36" cy=".32" r=".8"><stop offset="0" stop-color="var(--sage-a)"/><stop offset=".65" stop-color="var(--sage-b)"/><stop offset="1" stop-color="var(--em-b)"/></radialGradient>
+      <linearGradient id="gPink" x1="0" y1="0" x2="1" y2=".5">
+        <stop offset="0" style="stop-color: color-mix(in srgb, var(--accent) 62%, #fff)"/>
+        <stop offset=".55" style="stop-color: var(--accent)"/>
+        <stop offset="1" style="stop-color: color-mix(in srgb, var(--accent) 62%, #000)"/>
+      </linearGradient>
+      <radialGradient id="gPinkCoin" cx=".36" cy=".32" r=".8">
+        <stop offset="0" style="stop-color: color-mix(in srgb, var(--accent) 55%, #fff)"/>
+        <stop offset=".6" style="stop-color: var(--accent)"/>
+        <stop offset="1" style="stop-color: color-mix(in srgb, var(--accent) 70%, #000)"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <header class="nav" data-intro="nav">
+    <a class="nav__logo" href="#top" aria-label="Діана, на початок"><img class="nav__logo-img nav__logo-dark" src="assets/logo-dark.webp" alt="" width="258" height="197"><img class="nav__logo-img nav__logo-light" src="assets/logo-light.webp" alt="" width="258" height="197"></a>
+    <nav class="nav__links" aria-label="Розділи">
+      <a href="#projects">Проєкти</a>
+      <a href="#grow">Як виростає сайт</a>
+      <a href="#about">Про мене</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Увімкнути світлу тему" title="Світла / темна тема">
+      <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="nav__cta" href="https://t.me/thisisdi" target="_blank" rel="noopener">
+      <span>Написати</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.8 3.5c.7.5 1.7.1 1.9-.8l3.1-15.3c.2-1-.8-1.8-1.7-1.4Zm-3.4 4-8 7.2-.3 3.3-1.4-4.4 9.2-6.3c.4-.3.8.1.5.2Z"/></svg>
+    </a>
+  </header>
+
+  <main id="top">
+   <div class="hero-pin">
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- під час переходу: виділення заголовка, як текстовий шар у Figma, що зменшують -->
+      <div class="title-sel" aria-hidden="true"><b></b><b></b><b></b><b></b><span>H1 · 145</span></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__depth" aria-hidden="true"><!-- FIGMA-DEPTH --><span class="fx2 fg-c1" style="width:418.412px;height:237.55px;transform:matrix(-0.996,-0.089,-0.089,0.996,250.912,-99.723);opacity:0.4"><img src="assets/3d/palm-b.webp" alt=""></span><span class="fx2 fg-c2" style="width:454.092px;height:623.228px;transform:matrix(0.973,-0.229,-0.229,-0.973,328.654,476.622);opacity:0.12;filter:blur(3.5px)"><img src="assets/3d/d-fern.webp" alt=""></span><span class="fx2 d1" style="width:432px;height:293.4px;transform:matrix(0.914,-0.407,0.407,0.914,-155,787.704);opacity:0.28;filter:blur(10.0px)"><img src="assets/3d/monstera-b.webp" alt=""></span><!-- /FIGMA-DEPTH --><img class="d2" src="assets/3d/a-sage.webp" alt=""></div>
+
+      <p class="hero__eyebrow label" data-intro="up">
+        <span>Сайти · UX/UI · Цифрові продукти</span>
+      </p>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="line" data-intro="line"><span><span class="w">Ідеям</span> <span class="w">потрібна</span></span></span>
+        <span class="line" data-intro="line"><span class="sel w">
+          <em aria-hidden="true" data-words="форма|структура|сенс">форма</em>
+          <!-- лінія, гілочка й квіточка з макета Діани (Figma, 2.12), позиції в em від слова -->
+          <img class="fx fx-line" src="assets/figma/liniia.png" alt="" aria-hidden="true">
+          <img class="fx fx-gilka" src="assets/figma/gilka.png" alt="" aria-hidden="true">
+          <img class="fx fx-kvit" src="assets/figma/kvitochka.png" alt="" aria-hidden="true"><span class="sr-only">форма.</span>
+          <svg class="wfx wfx--pen" viewBox="0 0 400 110" aria-hidden="true">
+            <path class="wfx-path" pathLength="1" d="M6 70 C60 88 120 62 176 74 C230 86 290 82 340 62"/>
+            <g class="wfx-handles"><path d="M136 66 L216 82"/><circle cx="136" cy="66" r="3"/><circle cx="216" cy="82" r="3"/></g>
+            <g class="wfx-pts"><circle cx="6" cy="70" r="5"/><circle cx="176" cy="74" r="5.6" class="on"/><circle cx="340" cy="62" r="5"/></g>
+            <g class="wfx-leafgrp"><g transform="translate(340 62) rotate(-40) scale(.22)"><path d="M0 0 C26 -44 104 -72 170 -60 C214 -51 240 -20 248 0 C238 24 206 56 158 63 C98 72 26 46 0 0Z" fill="url(#gPink)"/><path d="M0 0 C26 -44 104 -72 170 -60 C214 -51 240 -20 248 0 C238 24 206 56 158 63 C98 72 26 46 0 0Z" fill="url(#gLeafGrad)" opacity=".6"/><path class="wfx-vein" clip-path="url(#cCal)" d="M2 0 C70 -4 160 -6 246 0 M28 -0.6 Q50 -28 86 -59 M28 -0.6 Q50 28 86 59 M58 -1.2 Q80 -28 116 -55 M58 -1.2 Q80 28 116 55 M88 -1.8 Q110 -28 146 -51 M88 -1.8 Q110 28 146 51 M118 -2.4 Q140 -28 176 -48 M118 -2.4 Q140 28 176 48 M148 -3.0 Q170 -28 206 -44 M148 -3.0 Q170 28 206 44 M178 -3.6 Q200 -28 236 -41 M178 -3.6 Q200 28 236 41 M208 -4.2 Q230 -28 266 -37 M208 -4.2 Q230 28 266 37"/></g></g>
+            <g class="wfx-bloom">
+              <path class="wfx-twig t2" pathLength="1" d="M340 62 C350 48 358 34 364 20"/>
+              <g transform="translate(340 62) rotate(-100) scale(.52)"><g class="grow wfx-pilea">
+                <path class="pl-stem" d="M0 0 C40 -6 80 -26 112 -30 C130 -32 148 -28 162 -20"/>
+                <path class="pl-stem pl-thin" d="M46 -10 L54 -34 M86 -24 L96 -2 M120 -30 L126 -54"/>
+                <g class="pl-coin"><ellipse cx="56" cy="-48" rx="17" ry="15"/><ellipse cx="98" cy="12" rx="19" ry="17"/><ellipse cx="128" cy="-66" rx="14" ry="13"/><ellipse cx="170" cy="-20" rx="16" ry="14"/></g>
+                <g class="pl-dot"><circle cx="56" cy="-46" r="1.8"/><circle cx="98" cy="14" r="2"/><circle cx="128" cy="-64" r="1.6"/><circle cx="170" cy="-19" r="1.8"/></g>
+              </g></g>
+              <g class="wfx-flower f2" transform="translate(366 13) scale(1.45)"><circle r="4" cx="0" cy="-5"/><circle r="4" cx="4.7" cy="-1.5"/><circle r="4" cx="2.9" cy="4"/><circle r="4" cx="-2.9" cy="4"/><circle r="4" cx="-4.7" cy="-1.5"/><circle class="c" r="2.6"/></g>
+            </g>
+          </svg>
+        </span></span>
+        <span class="line line--sub" data-intro="line"><span>А справі - сайт, якому довіряють.</span></span>
+      </h1>
+
+      <div class="hero__visual" data-intro="visual">
+        <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        <!-- FIGMA-LEAVES -->
+        <div class="fg-wrap" aria-hidden="true"><div class="fg-frame">
+          <span class="fx2" style="width:403.432px;height:258.676px;transform:matrix(-0.83,-0.558,-0.558,0.83,1136.13,553.002);opacity:0.8" title="Слой 0 (рожева пальма)"><img src="assets/3d/d-pinkpalm-1.webp" alt=""></span>
+          <span class="fx2" style="width:196.875px;height:101.832px;transform:matrix(0.821,-0.571,0.571,0.821,1203.462,191.194);opacity:0.7" title="Задній · шавлієвий лист"><img src="assets/3d/a-sage.webp" alt=""></span>
+          <span class="fx2" style="width:208.916px;height:285.644px;transform:matrix(-0.317,-0.949,0.949,-0.317,917.139,869.6);opacity:0.3" title="a-fern (папороть унизу)"><img src="assets/3d/d-fern.webp" alt=""></span>
+          <span class="fx2" style="width:461.6px;height:262.07px;transform:matrix(-0.806,0.591,0.591,0.806,1356.001,303.402);opacity:0.6" title="palm-b 2 (зелена пальма)"><img src="assets/3d/palm-b.webp" alt=""></span>
+          <span class="fx2" style="width:365.324px;height:248.08px;transform:matrix(-0.745,0.668,0.668,0.745,1338.343,436.642);opacity:0.5" title="Задній · монстера"><img src="assets/3d/monstera-b.webp" alt=""></span>
+          <span class="fx2" style="width:265.608px;height:137.383px;transform:matrix(0.797,-0.604,0.604,0.797,1097,213.301);opacity:0.9" title="« 2» (шавлієвий лист)"><img src="assets/3d/a-sage.webp" alt=""></span>
+          <span class="fx2 fx2--shadow" style="width:218.543px;height:122.991px;transform:matrix(0.953,-0.304,0.304,0.953,752.458,660.226);opacity:1" title="Готовий листок (рендер)"><img src="assets/3d/a-pink-wave.webp" alt=""></span>
+        </div></div>
+        <!-- /FIGMA-LEAVES -->
+        <div class="layer layer--back" aria-hidden="true">
+          <svg viewBox="0 0 440 620" overflow="visible">
+          </svg>
+        </div>
+        <div class="layer layer--mid" aria-hidden="true">
+          <svg viewBox="0 0 440 620" overflow="visible">
+            <g transform="translate(418 318) rotate(-16) scale(.62)"><g class="grow" style="--d:.55s">
+              <path class="pi-stem" d="M0 0 C40 -6 80 -26 112 -30 C130 -32 148 -28 162 -20"/>
+              <path class="pi-stem pi-thin" d="M46 -10 L54 -34 M86 -24 L96 -2 M120 -30 L126 -54"/>
+              <g fill="url(#gCoin)"><ellipse cx="56" cy="-48" rx="17" ry="15"/><ellipse cx="98" cy="12" rx="19" ry="17"/><ellipse cx="128" cy="-66" rx="14" ry="13"/><ellipse cx="170" cy="-20" rx="16" ry="14"/></g>
+              <g class="pi-dot"><circle cx="56" cy="-46" r="1.8"/><circle cx="98" cy="14" r="2"/><circle cx="128" cy="-64" r="1.6"/><circle cx="170" cy="-19" r="1.8"/></g>
+            </g></g>
+          </svg>
+        </div>
+        <figure class="arch">
+          <div class="arch__frame" aria-hidden="true"></div>
+          <div class="arch__glass">
+            <picture>
+              <source srcset="assets/diana.webp" type="image/webp">
+              <img src="assets/diana.jpg" width="1100" height="1650" alt="Діана серед великого зеленого листя, у білій сукні">
+            </picture>
+            
+            <span class="arch__sheen" aria-hidden="true"></span>
+          </div>
+          <!-- виділення фрейма, як у Figma: прямокутна рамка навколо всього фрейма -->
+          <div class="frame-sel" aria-hidden="true">
+            <span class="frame-sel__name">formatrix-ideae</span>
+            <b></b><b></b><b></b><b></b>
+            <span class="frame-sel__size" data-size>440 × 620</span>
+          </div>
+        </figure>
+
+        <div class="layer layer--front" aria-hidden="true">
+          <svg viewBox="0 0 440 620" overflow="visible">
+            <g class="st-layers"><g class="ly-guides"><path d="M-34.0 318.0 V174.0"/><path d="M-166.2 265.7 V121.7"/></g><g class="ly ly--shadow" style="--i:0"><g transform="translate(-34 318) matrix(0.86 0.34 -0.72 0.4 0 0) rotate(180) scale(0.62)"><rect class="ly-plane" x="-26" y="-92" width="300" height="184" rx="18"/><path d="M0 0 C26 -44 104 -72 170 -60 C214 -51 240 -20 248 0 C238 24 206 56 158 63 C98 72 26 46 0 0Z" class="ly-shadow" filter="url(#fBlur)"/></g></g><g class="ly ly--fill" style="--i:1"><g transform="translate(-34 318) matrix(0.86 0.34 -0.72 0.4 0 0) rotate(180) scale(0.62)"><rect class="ly-plane" x="-26" y="-92" width="300" height="184" rx="18"/><path d="M0 0 C26 -44 104 -72 170 -60 C214 -51 240 -20 248 0 C238 24 206 56 158 63 C98 72 26 46 0 0Z" class="ly-fill"/></g></g><g class="ly ly--grad" style="--i:2"><g transform="translate(-34 318) matrix(0.86 0.34 -0.72 0.4 0 0) rotate(180) scale(0.62)"><rect class="ly-plane" x="-26" y="-92" width="300" height="184" rx="18"/><path d="M0 0 C26 -44 104 -72 170 -60 C214 -51 240 -20 248 0 C238 24 206 56 158 63 C98 72 26 46 0 0Z" fill="url(#gLeafGrad)"/></g></g><g class="ly ly--veins" style="--i:3"><g transform="translate(-34 318) matrix(0.86 0.34 -0.72 0.4 0 0) rotate(180) scale(0.62)"><rect class="ly-plane" x="-26" y="-92" width="300" height="184" rx="18"/><path d="M2 0 C70 -4 160 -6 246 0 M28 -0.6 Q50 -28 86 -59 M28 -0.6 Q50 28 86 59 M58 -1.2 Q80 -28 116 -55 M58 -1.2 Q80 28 116 55 M88 -1.8 Q110 -28 146 -51 M88 -1.8 Q110 28 146 51 M118 -2.4 Q140 -28 176 -48 M118 -2.4 Q140 28 176 48 M148 -3.0 Q170 -28 206 -44 M148 -3.0 Q170 28 206 44 M178 -3.6 Q200 -28 236 -41 M178 -3.6 Q200 28 236 41 M208 -4.2 Q230 -28 266 -37 M208 -4.2 Q230 28 266 37" class="ly-veins" clip-path="url(#cCal)"/></g></g><g class="ly ly--vector" style="--i:4"><g transform="translate(-34 318) matrix(0.86 0.34 -0.72 0.4 0 0) rotate(180) scale(0.62)"><rect class="ly-plane" x="-26" y="-92" width="300" height="184" rx="18"/><path d="M0 0 C26 -44 104 -72 170 -60 C214 -51 240 -20 248 0 C238 24 206 56 158 63 C98 72 26 46 0 0Z" class="ly-vector"/></g><g class="ly-h"><path d="M-121.6 313.9 L-151.4 297.0 L-170.9 285.5"/><circle cx="-121.6" cy="313.9" r="2.2"/><circle cx="-170.9" cy="285.5" r="2.2"/></g><g class="ly-pts"><circle cx="-34.0" cy="318.0" r="3.6"/><circle cx="-166.2" cy="265.7" r="3.6"/><circle cx="-90.1" cy="269.1" r="3.6"/><circle class="on" cx="-151.4" cy="297.0" r="4"/></g></g></g>
+            <g transform="translate(392 170) rotate(-38) scale(.84)"><g class="grow" style="--d:.65s"><path d="M0 0 C26 -44 104 -72 170 -60 C214 -51 240 -20 248 0 C238 24 206 56 158 63 C98 72 26 46 0 0Z" class="ly-fill"/><path d="M0 0 C26 -44 104 -72 170 -60 C214 -51 240 -20 248 0 C238 24 206 56 158 63 C98 72 26 46 0 0Z" fill="url(#gLeafGrad)"/><path d="M2 0 C70 -4 160 -6 246 0 M28 -0.6 Q50 -28 86 -59 M28 -0.6 Q50 28 86 59 M58 -1.2 Q80 -28 116 -55 M58 -1.2 Q80 28 116 55 M88 -1.8 Q110 -28 146 -51 M88 -1.8 Q110 28 146 51 M118 -2.4 Q140 -28 176 -48 M118 -2.4 Q140 28 176 48 M148 -3.0 Q170 -28 206 -44 M148 -3.0 Q170 28 206 44 M178 -3.6 Q200 -28 236 -41 M178 -3.6 Q200 28 236 41 M208 -4.2 Q230 -28 266 -37 M208 -4.2 Q230 28 266 37" class="ly-veins" clip-path="url(#cCal)"/></g></g>
+            <g class="sprout">
+              <path class="sprout__stem" pathLength="1" d="M402 584 C428 590 446 598 452 610"/>
+              <g transform="translate(452 610) rotate(8)"><g class="grow" style="--d:1.05s">
+                <path class="sprout__leaf" d="M-2 -2 C-14 -14 -30 -14 -40 -6 C-30 4 -14 4 -2 -2Z"/>
+                <rect class="ph" x="-42" y="-156" width="84" height="154" rx="15"/>
+                <rect class="ph-notch" x="-10" y="-149" width="20" height="4" rx="2"/>
+                <rect x="-33" y="-140" width="66" height="50" rx="7" fill="url(#gSage)"/>
+                <path d="M-12 -98 C-10 -114 2 -124 18 -126 C16 -110 4 -100 -12 -98Z" class="ph-leaf"/>
+                <rect class="ph-t1" x="-33" y="-82" width="50" height="6" rx="3"/>
+                <rect class="ph-t2" x="-33" y="-71" width="40" height="4" rx="2"/>
+                <rect class="ph-t2" x="-33" y="-64" width="46" height="4" rx="2"/>
+                <rect class="ph-btn" x="-33" y="-52" width="66" height="14" rx="7"/>
+                <circle class="ph-btn-i" cx="26" cy="-45" r="4.5"/>
+                <rect class="ph-card" x="-33" y="-32" width="31" height="22" rx="5"/>
+                <rect class="ph-card" x="2" y="-32" width="31" height="22" rx="5"/>
+              </g></g></g>
+          </svg>
+        </div>
+
+        <aside class="tag" aria-label="Етикетка">
+          <svg class="tag__string" viewBox="0 0 90 110" aria-hidden="true">
+            <path d="M14 104 C10 80 22 52 44 34 C56 24 66 14 72 4" />
+            <path d="M14 104 C20 86 34 70 48 58" opacity=".55"/>
+            <circle cx="72" cy="5" r="3.2"/>
+          </svg>
+          <span class="tag__hole" aria-hidden="true"></span>
+          <div class="tag__head label"><span>Діана · digital designer</span></div>
+          <p class="tag__latin">Formatrix ideae <span>Di.</span></p>
+          <p class="tag__name">укр. Форматриця ідейна</p>
+          <dl class="tag__rows">
+            <div><dt>Ареал</dt><dd data-type>сайти й продукти</dd></div>
+            <div><dt>Цвіте</dt><dd data-type>від ідеї до запуску</dd></div>
+            <div><dt>Догляд</dt><dd data-type>структура, не полив</dd></div>
+          </dl>
+          <svg class="tag__sketch" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="4" y="22" width="40" height="22" rx="3"/>
+            <path d="M4 28h40M8 25h1M11 25h1M14 25h1"/>
+            <path d="M24 22V12M24 15c-5 0-8-3-9-7 5 0 8 2 9 7ZM24 12c4 0 7-3 8-6-4 0-7 2-8 6Z"/>
+          </svg>
+        </aside>
+      </div>
+
+      <div class="hero__body">
+        <p class="hero__lead" data-intro="up">
+          Проєктую сайти й цифрові продукти для тих, хто запускається або росте: щоб пропозиція була зрозумілою з першого екрана, а шлях до заявки - простим.
+        </p>
+        <p class="hero__sign" data-intro="up"><i aria-hidden="true"></i>Думаю, як це працює. Проєктую, як це виглядає.</p>
+        <div class="hero__actions" data-intro="up">
+          <a class="btn btn--primary" href="https://t.me/thisisdi" target="_blank" rel="noopener">
+            <span class="btn__label">Обговорити задум</span>
+            <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.8 3.5c.7.5 1.7.1 1.9-.8l3.1-15.3c.2-1-.8-1.8-1.7-1.4Zm-3.4 4-8 7.2-.3 3.3-1.4-4.4 9.2-6.3c.4-.3.8.1.5.2Z"/></svg></span>
+          </a>
+          <a class="btn btn--ghost" href="#projects">Дивитись проєкти</a>
+        </div>
+        <p class="hero__note" data-intro="up">
+          <span class="dot" aria-hidden="true"></span>
+          <span><b>Перші 10 розборів - безкоштовно.</b> «Форма для твоєї ідеї»: розберу задум, підкажу формат, що винести на перший екран і з чого почати.</span>
+        </p>
+      </div>
+
+      <a class="hero__scroll label" href="#projects" data-intro="up" aria-label="Гортати до проєктів">
+        <span>гортай</span><i aria-hidden="true"></i>
+      </a>
+    </section>
+   </div>
+
+    <!-- ПРОЄКТИ: шари-хвилі розходяться, як щілина, і відкривають «види» -->
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="pj-reveal">
+        <div class="pj-stage">
+          <div class="pj-inside">
+            <img class="pj-leaf l1" src="assets/3d/d-pinkpalm-3.webp" alt="" aria-hidden="true">
+            <img class="pj-leaf l2" src="assets/3d/monstera-b.webp" alt="" aria-hidden="true">
+            <img class="pj-leaf l3" src="assets/3d/a-sage.webp" alt="" aria-hidden="true">
+            <div class="pj-head">
+              <h2 class="pj-head__title" id="projects-title">Проєкти</h2>
+              <p class="pj-head__lead">Не лише як виглядає,<br class="br-m"> а й <em>чому саме так</em></p>
+              <p class="pj-head__note">Задача, що заважало, які рішення - і навіщо кожне з них.</p>
+            </div>
+          </div>
+          <div class="pj-waves" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="pj-list">
+        <div class="pj-grid" id="pj-grid"></div>
+        <p class="pj-swipe label" aria-hidden="true">Гортай картки →</p>
+      </div>
+    </section>
+
+    <!-- ===== Інтерактив «Як виростає сайт» (вставляється в index.html цілою секцією) ===== -->
+    <section class="g-sec" id="grow" aria-labelledby="grow-title">
+      <header class="g-sec__head">
+        <p class="label g-sec__eyebrow">Як виростає сайт</p>
+        <h2 class="g-sec__title" id="grow-title"><span class="g-l">Сайт не склеюють з&nbsp;картинок.</span> <span class="g-l">Його <em>вирощують</em> з&nbsp;рішень.</span></h2>
+        <p class="g-sec__lead"><span class="g-l"><span class="g-lm">Задача: сайт для пекарні на&nbsp;розі.</span> <span class="g-only-fine">Перетягни</span><span class="g-only-touch">Тапай</span> плашки-рішення на&nbsp;макет у&nbsp;тому порядку,<br class="br-m"> у&nbsp;якому їх продумує дизайнер.</span> <span class="g-l">Або згенеруй усе за&nbsp;5&nbsp;секунд&nbsp;- і&nbsp;подивись,<br class="br-m"> що буває, коли блоки складають підряд.</span></p>
+      </header>
+
+      <div class="g-app" data-state="empty">
+        <div class="g-win">
+          <div class="g-bar">
+            <span class="g-bar__file"><span class="g-bar__dim">Пекарня на розі /</span> Сайт</span>
+            <span class="g-bar__count label" aria-hidden="true"><b class="g-count">0</b> / 7 рішень</span>
+          </div>
+
+          <div class="g-body">
+            <!-- плашки-рішення -->
+            <aside class="g-tray" aria-label="Плашки-рішення">
+              <p class="g-panel-title label">Рішення</p>
+              <ul class="g-chips" role="list"></ul>
+            </aside>
+
+            <!-- робоче поле -->
+            <div class="g-canvas">
+              <div class="g-frame-wrap">
+                <span class="g-frame-name">Сайт · пекарня</span>
+                <div class="g-frame">
+                  <div class="g-site" aria-label="Макет сайту"></div>
+                  <p class="g-empty"><span class="g-only-fine">Перетягни сюди перше рішення</span><span class="g-only-touch">Тапни плашку-рішення зліва</span></p>
+                </div>
+                <span class="g-frame-size" aria-hidden="true">— × —</span>
+                <svg class="g-sprout" viewBox="0 0 80 130" aria-hidden="true">
+                  <path class="g-sprout__stem" pathLength="1" d="M18 128 C 20 98, 30 78, 44 58 S 60 22, 56 6"/>
+                  <path class="g-sprout__leaf g-sprout__leaf--a" d="M31 86 C 12 84, 2 70, 4 58 C 18 58, 30 70, 31 86 Z"/>
+                  <path class="g-sprout__leaf g-sprout__leaf--b" d="M46 56 C 64 58, 76 46, 76 32 C 60 30, 47 42, 46 56 Z"/>
+                  <path class="g-sprout__leaf g-sprout__leaf--c" d="M56 8 C 46 -2, 50 -14, 58 -18 C 66 -10, 64 2, 56 8 Z"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- шари й коментар дизайнера -->
+            <aside class="g-side" aria-label="Шари й коментарі">
+              <p class="g-panel-title label">Шари</p>
+              <ol class="g-layers" role="list"><li class="g-layers__empty">Поки порожньо</li></ol>
+              <p class="g-panel-title label g-say-title">Коментар</p>
+              <div class="g-say" aria-live="polite">
+                <span class="g-avatar" aria-hidden="true">Ді</span>
+                <p class="g-say__text">З чого почав би дизайнер? Спробуй - помилитись тут можна.</p>
+              </div>
+            <!-- підсумок: ПК - у правій панелі, телефон - спливна плашка знизу -->
+            <div class="g-verdict" hidden role="status">
+              <button class="g-verdict__x" type="button" aria-label="Закрити пояснення">×</button>
+              <p class="label g-verdict__tag"></p>
+              <p class="g-verdict__title"></p>
+              <p class="g-verdict__text"></p>
+              <button class="g-ctl g-ctl--solid" type="button" data-act="replay" hidden>Показати, як думає дизайнер</button>
+            </div>
+            </aside>
+          </div>
+
+          <div class="g-controls">
+            <button class="g-ctl" type="button" data-act="hint">Підказка</button>
+            <button class="g-ctl" type="button" data-act="auto">Згенерувати за 5 секунд</button>
+            <button class="g-ctl" type="button" data-act="reset">Почати знову</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- м'який заклик -->
+      <div class="g-cta">
+        <p class="g-cta__q">А з чого виросте <em>твій</em> сайт?</p>
+        <p class="g-cta__text">Розкажи свою ідею в двох реченнях - підкажу, з якої плашки почати.</p>
+        <a class="btn btn--primary g-cta__btn" href="https://t.me/thisisdi" target="_blank" rel="noopener">
+          <span class="btn__label">Розповісти ідею</span>
+          <span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.8.1 2.1l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.7 4.8 3.5c.7.5 1.7.1 1.9-.8l3.1-15.3c.2-1-.8-1.8-1.7-1.4Zm-3.4 4-8 7.2-.3 3.3-1.4-4.4 9.2-6.3c.4-.3.8.1.5.2Z"/></svg></span>
+        </a>
+        <p class="g-cta__note">Telegram @thisisdi · перші 10 розборів - безкоштовно</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/cases.js?v=3" defer></script>
+  <script src="js/bugs.js?v=4" defer></script>
+  <script src="js/main.js?v=114" defer></script>
+  <script src="js/grow.js?v=3" defer></script>
+</body>
+</html>
