@@ -16,16 +16,48 @@
     msg.hidden = false;
   };
 
+  /* ---------- телефон будь-якої країни (міжнародний формат: + код країни, усього 8-15 цифр) ---------- */
+  const tel = form.contact;
+  const hint = form.querySelector('.ab-field__hint');
+  const CODES = /^(?:1|7|2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58]|21[12368]|2[2-6]\d|29[01789]|35\d|37\d|38[0-35-79]|42[013]|50\d|59\d|67[02-9]|68[0-35-9]|69[0-2]|85[02356]|88[06]|96[0-8]|97[0-7]|99[2-68])/;
+  const EXACT = [['380', 12], ['48', 11], ['1', 11], ['7', 11]];   /* країни з точною довжиною номера */
+  const T_TEL = 'Тут потрібен номер телефону з кодом країни, наприклад +380 67 123 45 67.';
+  /* повертає +цифри або '' */
+  const phone = (v) => {
+    if (/[^\d+()\-.\s]/.test(v)) return '';
+    const plus = /^\s*\+/.test(v);
+    let d = v.replace(/\D/g, '');
+    if (!plus && d.startsWith('00')) d = d.slice(2);
+    else if (!plus && /^0[3-9]\d{8}$/.test(d)) d = '38' + d;          /* 067... -> +380 67... */
+    else if (!plus && d.length < 11) return '';                        /* без коду країни не зрозуміло, звідки номер */
+    if (d.length < 8 || d.length > 15 || !CODES.test(d)) return '';
+    const ex = EXACT.find(([code]) => d.startsWith(code));
+    if (ex && d.length !== ex[1]) return '';
+    if (/(\d)\1{6,}/.test(d)) return '';                               /* 0000000 */
+    return '+' + d;
+  };
+  const pretty = (p) => (p.startsWith('+380') ? p.replace(/^(\+380)(\d\d)(\d{3})(\d\d)(\d\d)$/, '$1 $2 $3 $4 $5') : p);
+  const warn = (on) => { hint.hidden = !on; if (on) hint.textContent = T_TEL; tel.setAttribute('aria-invalid', on); tel.closest('.ab-field').classList.toggle('is-bad', on); };
+  /* букви, @ тощо просто не вводяться, а підказка пояснює чому */
+  tel.addEventListener('beforeinput', (e) => { if (e.data && /[^\d+()\-.\s]/.test(e.data) && e.inputType === 'insertText') { e.preventDefault(); warn(true); } });
+  tel.addEventListener('input', () => {
+    const clean = tel.value.replace(/[^\d+()\-.\s]/g, '').replace(/(?!^)\+/g, '');
+    if (clean !== tel.value) { tel.value = clean; setTimeout(() => warn(true)); } else warn(false);
+  });
+  tel.addEventListener('blur', () => { const p = phone(tel.value); if (p) tel.value = pretty(p); else if (tel.value.trim()) warn(true); });
+
   form.addEventListener('input', (e) => e.target.closest('.ab-field')?.classList.remove('is-bad'));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const idea = form.idea.value.trim();
-    const contact = form.contact.value.trim();
+    const typed = form.contact.value.trim();
+    const contact = phone(typed);
     /* порожні поля - підсвітити й поставити курсор у перше */
     form.querySelectorAll('.ab-field').forEach((f) => f.classList.remove('is-bad'));
     const empty = [[form.idea, idea], [form.contact, contact]].filter(([, v]) => !v).map(([el]) => el);
     empty.forEach((el) => el.closest('.ab-field').classList.add('is-bad'));
+    if (typed && !contact) warn(true);
     if (empty.length) { empty[0].focus(); return; }
     if (form.website.value) return;   /* пастка для ботів */
 
@@ -36,7 +68,7 @@
       const r = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idea, contact, page: location.href }),
+        body: JSON.stringify({ idea, contact: pretty(contact), page: location.href }),
       });
       if (!r.ok) throw new Error(r.status);
       form.classList.add('is-sent');

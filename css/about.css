@@ -172,7 +172,11 @@
   box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 0 0 3.5px var(--rose-b), 0 0 0 4px rgba(110,34,54,.4), 0 2px 4px 3px rgba(0,0,0,.14); }
 .ab-sprout { display: none; width: 100%; max-width: 320px; margin: 0 auto; overflow: visible; }
 .ab-form.is-sent .ab-sprout { display: block; }
-.ab-form.is-sent .ab-form__title { display: none; }
+.ab-form__sent { display: none; }
+.ab-form.is-sent h3.ab-form__title { display: none; }
+.ab-form.is-sent .ab-form__sent { display: block; margin-bottom: 1.1rem; animation: asMsg .6s ease 1.6s both; }
+.ab-field__hint { display: block; margin-top: .4rem; font-size: .8rem; line-height: 1.4; font-weight: 600; color: #8E2340; }
+.ab-field__hint[hidden] { display: none; }
 .ab-form.is-sent { animation: abSwing 2.6s cubic-bezier(.36,.06,.3,1); }
 @keyframes abSwing { 0% { transform: rotate(0); } 14% { transform: rotate(3.4deg); } 34% { transform: rotate(-2.6deg); } 54% { transform: rotate(1.6deg); } 74% { transform: rotate(-.8deg); } 90% { transform: rotate(.3deg); } 100% { transform: rotate(0); } }
 .ab-sprout .as-line, .ab-sprout .as-stem, .ab-sprout .gs-line, .ab-sprout .gs-veins { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: asDraw 1s ease-in-out forwards; }
@@ -200,4 +204,4 @@
 @keyframes asMsg { from { opacity: 0; transform: translateY(8px); } }
 @media (min-width: 960px) { .ab-form { margin-top: 0; } }
 @media (max-width: 959px) { .ab { padding-bottom: 6.5rem; } }   /* щоб стрілка «догори» не закривала останній рядок */
-@media (prefers-reduced-motion: reduce) { .ab-form.is-sent, .ab-form.is-sent .ab-form__msg { animation: none; } .ab-sprout * { animation-duration: .01s !important; animation-delay: 0s !important; } }
+@media (prefers-reduced-motion: reduce) { .ab-form.is-sent, .ab-form.is-sent .ab-form__msg, .ab-form.is-sent .ab-form__sent { animation: none; } .ab-sprout * { animation-duration: .01s !important; animation-delay: 0s !important; } }
