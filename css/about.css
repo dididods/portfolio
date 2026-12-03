@@ -104,7 +104,7 @@
 .ab-field textarea:focus, .ab-field input:focus { outline: none; border-color: var(--em-b); box-shadow: 0 0 0 3px color-mix(in srgb, var(--em-b) 22%, transparent); }
 .ab-field.is-bad textarea, .ab-field.is-bad input { border-color: var(--rose-deep); }
 .ab-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.ab-form__btn { width: 100%; margin-top: .3rem; }
+.ab-form__btn { width: 100%; margin-top: .3rem; font-family: inherit; }
 .ab-form__btn[disabled] { opacity: .6; pointer-events: none; }
 .ab-form__note { margin: .75rem 0 0; font-size: .8rem; color: rgba(16,41,29,.6); text-align: center; }
 .ab-form__msg { margin: .8rem 0 0; padding: .75rem .9rem; border-radius: 12px; font-size: .88rem; line-height: 1.45; }
@@ -160,3 +160,44 @@
 
 /* світла «Шавлія»: блідо-шавлієвий не читається на світлому */
 [data-palette="sage"] .ab-me__quote, [data-palette="sage"] .ab-cost__n { color: var(--sage-c); border-color: var(--sage-c); }
+
+/* ---------- Форма - етикетка на нитці, насіннєвий папір; після надсилання гойдається й випускає паросток (3.12) ---------- */
+.ab-form { background: none; isolation: isolate; transform-origin: 50% 22px; padding-top: 2.6rem; margin-top: 4.6rem; box-shadow: 0 30px 60px -28px rgba(0,0,0,.6); }
+.ab-form::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(165deg, rgba(255,252,244,.62), rgba(246,238,220,.5) 45%, rgba(226,208,172,.5)), url(../assets/paper/nasinnia.webp) 44px 16px / 420px;
+  box-shadow: inset 0 0 0 1px rgba(122,88,44,.16), inset 0 1px 0 rgba(255,255,255,.8); }
+.ab-form__string { position: absolute; left: 50%; bottom: calc(100% - 24px); width: 120px; height: 110px; margin-left: -60px; overflow: visible; fill: none; stroke: var(--string, var(--tag-bg)); stroke-width: 1.5; stroke-linecap: round; pointer-events: none; z-index: 1; }
+[data-palette="sage"] .ab-form__string { stroke: #8d7f62; }
+.ab-form__hole { position: absolute; left: 50%; top: 14px; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: var(--bg);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 0 0 3.5px var(--rose-b), 0 0 0 4px rgba(110,34,54,.4), 0 2px 4px 3px rgba(0,0,0,.14); }
+.ab-sprout { display: none; width: 100%; max-width: 320px; margin: 0 auto; overflow: visible; }
+.ab-form.is-sent .ab-sprout { display: block; }
+.ab-form.is-sent .ab-form__title { display: none; }
+.ab-form.is-sent { animation: abSwing 2.6s cubic-bezier(.36,.06,.3,1); }
+@keyframes abSwing { 0% { transform: rotate(0); } 14% { transform: rotate(3.4deg); } 34% { transform: rotate(-2.6deg); } 54% { transform: rotate(1.6deg); } 74% { transform: rotate(-.8deg); } 90% { transform: rotate(.3deg); } 100% { transform: rotate(0); } }
+.ab-sprout .as-line, .ab-sprout .as-stem, .ab-sprout .gs-line, .ab-sprout .gs-veins { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: asDraw 1s ease-in-out forwards; }
+.as-line { stroke: rgba(16,41,29,.3); stroke-width: 1.5; animation-duration: .6s !important; }
+.as-seed { fill: #8a5a34; transform-box: fill-box; transform-origin: 50% 100%; animation: asDrop .7s cubic-bezier(.4,0,.5,1.2) .3s both; }
+.as-stem { stroke: var(--em-b); stroke-width: 4; animation-delay: 1s !important; }
+.ab-sprout .gs-leaf { transform: scale(0); opacity: 1; animation: asLeaf .8s cubic-bezier(.3,1.35,.4,1) forwards; }
+.ab-sprout .gs-line { stroke: #E5007A; stroke-width: 4; opacity: .9; }
+.ab-sprout .gs-line.as-leaf--l, .ab-sprout .gs-line.as-leaf--r { display: none; }
+.ab-sprout .gs-line.as-leaf--t { animation: asDraw .9s ease-in-out 1.7s forwards, asHide .5s 3.3s forwards; }
+.ab-sprout .gs-fill { fill: var(--rose-b); }
+.ab-sprout .as-leaf--l .gs-fill, .ab-sprout .as-leaf--r .gs-fill { fill: var(--em-a); }
+.ab-sprout .as-leaf--l .gs-grad, .ab-sprout .as-leaf--r .gs-grad { fill: var(--em-c); opacity: .2; }
+.ab-sprout .gs-veins { stroke: var(--rose-deep); stroke-width: 3; opacity: .7; animation-delay: 2.9s; }
+.ab-sprout .as-leaf--l .gs-veins, .ab-sprout .as-leaf--r .gs-veins { stroke: var(--em-c); animation-delay: 2.2s; }
+.ab-sprout .as-leaf--l { animation-delay: 1.6s; } .ab-sprout .as-leaf--r { animation-delay: 1.8s; } .ab-sprout .as-leaf--t { animation-delay: 2.4s; }
+.ab-sprout .gs-pt { fill: #fff; stroke: #E5007A; stroke-width: 4; opacity: 0; animation: asShow .3s 2s forwards; }
+.ab-sprout .gs-pt.is-sel { fill: #E5007A; stroke: #fff; }
+@keyframes asDraw { to { stroke-dashoffset: 0; } }
+@keyframes asHide { to { opacity: 0; } }
+@keyframes asShow { to { opacity: 1; } }
+@keyframes asLeaf { to { transform: scale(1); } }
+@keyframes asDrop { from { transform: translateY(-120px) rotate(-40deg); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+.ab-form.is-sent .ab-form__msg { animation: asMsg .6s ease 2.2s both; }
+@keyframes asMsg { from { opacity: 0; transform: translateY(8px); } }
+@media (min-width: 960px) { .ab-form { margin-top: 0; } }
+@media (max-width: 959px) { .ab { padding-bottom: 6.5rem; } }   /* щоб стрілка «догори» не закривала останній рядок */
+@media (prefers-reduced-motion: reduce) { .ab-form.is-sent, .ab-form.is-sent .ab-form__msg { animation: none; } .ab-sprout * { animation-duration: .01s !important; animation-delay: 0s !important; } }

@@ -226,6 +226,7 @@
         <div class="cs__gallery">${(c.gallery || []).map(fig).join('')}</div>
       </div>
       <button class="cs__next" type="button" data-go="1"><span class="label">Наступний проєкт</span><b>${esc(CASES[(cur + 1) % CASES.length].name)}</b></button>`;
+    dlg.insertAdjacentHTML('beforeend', '<button class="to-top" type="button" aria-label="Догори"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>');
     dlg.scrollTop = 0;
     watchVideos();
   };
@@ -247,7 +248,10 @@
     });
   };
   const show = () => {
-    if (!dlg.open) { shownAt = performance.now(); dlg.showModal(); document.documentElement.classList.add('cs-open'); }
+    if (!dlg.open) {
+      shownAt = performance.now(); dlg.showModal(); document.documentElement.classList.add('cs-open');
+      history.pushState({ cs: 1 }, '');   /* «Назад» закриє опис, а не виведе із сайту */
+    }
   };
   /* натиск на колбу: скло підіймається й відхиляється, екрани випливають, сяйво проєкту
      розливається на весь екран - і з нього з'являється опис. Лише transform/opacity, без нових файлів.
@@ -275,7 +279,10 @@
       { duration: 620, delay: 430, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'both' });
     setTimeout(() => { show(); busy = false; }, 780);
   };
-  const close = () => { flood.getAnimations?.().forEach((n) => n.cancel()); dlg.classList.add('is-closing'); setTimeout(() => { dlg.close(); dlg.classList.remove('is-closing'); }, 260); };
+  const doClose = () => { if (!dlg.open || dlg.classList.contains('is-closing')) return; flood.getAnimations?.().forEach((n) => n.cancel()); dlg.classList.add('is-closing'); setTimeout(() => { dlg.close(); dlg.classList.remove('is-closing'); }, 260); };
+  const close = () => { if (history.state && history.state.cs) history.back(); else doClose(); };
+  addEventListener('popstate', () => { if (dlg.open) doClose(); else if (history.state && history.state.cs) history.back(); });
+  if (history.state && history.state.cs) history.replaceState(null, '');   /* сторінку оновили з відкритим описом */
   dlg.addEventListener('close', () => { document.documentElement.classList.remove('cs-open');
     flood.getAnimations?.().forEach((n) => n.cancel());
     if (jar) { jar.classList.remove('is-open'); jar = null; }
@@ -284,7 +291,9 @@
     const go = e.target.closest('[data-go]');
     if (go) { render(cur + Number(go.dataset.go)); return; }
     if (e.target.closest('.cs__close')) close();
+    if (e.target.closest('.to-top')) dlg.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
   });
+  dlg.addEventListener('scroll', () => dlg.querySelector('.to-top')?.classList.toggle('is-on', dlg.scrollTop > innerHeight * .9), { passive: true });
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
   document.addEventListener('keydown', (e) => {
     if (!dlg.open) return;

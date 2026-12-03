@@ -42,6 +42,9 @@
       form.classList.add('is-sent');
       show(OK, true);
       form.reset();
+      /* етикетка стала коротшою - показати її цілком, щоб було видно, як росте паросток */
+      const box = form.getBoundingClientRect();
+      if (box.top < 90 || box.bottom > innerHeight) form.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } catch (err) {
       show(ERR, false);
     } finally {

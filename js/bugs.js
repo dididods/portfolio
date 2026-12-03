@@ -1,10 +1,12 @@
 /* Жучки-інструменти: бігають по сайту, тікають від курсора.
    Сонечко-ручка, курсор на лапках, жук-Перо, точка вектора, мурашка з ручок рамки, гусінь з шарів, гусінь з рядка тексту,
-   метелик з фреймів, бабка-лінійка з крилами-сітками, равлик-піпетка. З'являються через 6 с після завантаження. */
+   метелик з фреймів, бабка-лінійка з крилами-сітками, равлик-піпетка. Живуть у координатах СТОРІНКИ й розподілені по всьому сайту: кожен сам обирає, куди йти далі,
+   подалі від інших. На першому екрані з'являються через 6 с з країв; нижче - вже на місці, навіть якщо гортати швидко. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || /still/.test(location.search)) return;
   const css = `
-  .bug{position:fixed;left:0;top:0;z-index:40;width:42px;height:42px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));pointer-events:auto;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
+  .bugs{position:absolute;left:0;top:0;width:100%;z-index:40;overflow:hidden;overflow:clip;pointer-events:none}
+  .bug{position:absolute;left:0;top:0;width:42px;height:42px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));pointer-events:auto;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
   .bug svg{width:100%;height:100%;overflow:visible;display:block}
   .bug .lg{transform-box:fill-box;transform-origin:50% 0;animation:bugLeg .22s ease-in-out infinite alternate}
   .bug .lg.b{animation-direction:alternate-reverse}
@@ -95,17 +97,31 @@
   // поведінка: швидкість, хто літає (крила, без «тяги до країв»)
   const CFG = { lady: [1.1, 0], cursor: [1.3, 0], pen: [1.1, 0], point: [1, 0], ant: [1.4, 0], worm: [.7, 0], text: [.8, 0], fly: [1.6, 1], drag: [2.2, 1], snail: [.35, 0] };
   const mobile = innerWidth < 760;
-  const kinds = mobile ? ['lady', 'cursor', 'point', 'fly', 'snail'] : Object.keys(KINDS);
-  let mx = -999, my = -999;
-  addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  const all = mobile ? ['lady', 'fly', 'cursor', 'snail', 'point', 'ant', 'drag', 'worm', 'lady', 'fly'] : Object.keys(KINDS).concat(['lady', 'fly', 'ant', 'drag', 'point', 'worm', 'cursor', 'text']);
+  const body = document.body;
+  const box = document.createElement('div');
+  box.className = 'bugs'; box.setAttribute('aria-hidden', 'true');
+  body.appendChild(box);
+  let W = innerWidth, VH = innerHeight, H = VH, zones = [];
+  /* розміри сторінки й місця, де жучок не має перехоплювати натиск (форма, макет, меню проєктів) */
+  const measure = () => {
+    W = body.clientWidth; VH = innerHeight; H = body.offsetHeight;
+    box.style.height = H + 'px';
+    zones = [...document.querySelectorAll('.ab-form, .ab-contacts, .g-win, .hero__actions')].map((z) => { const r = z.getBoundingClientRect(); return [r.left - 24, r.top + scrollY - 24, r.right + 24, r.bottom + scrollY + 24]; });
+  };
+  const inZone = (x, y) => zones.some((z) => x > z[0] && x < z[2] && y > z[1] && y < z[3]);
 
-  const bugs = kinds.map((k) => {
+  let mx = -9999, my = -9999;   // курсор у вікні
+  addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') { mx = my = -9999; } }, { passive: true });
+
+  const bugs = all.map((k, n) => {
     const el = document.createElement('div');
-    el.className = 'bug bug--' + k; el.setAttribute('aria-hidden', 'true'); el.title = 'Жучок-інструмент';
+    el.className = 'bug bug--' + k; el.title = 'Жучок-інструмент';
     el.innerHTML = KINDS[k] + '<span class="bug-sel"><b></b><b></b><b></b><b></b></span>';
     el.style.display = 'none';
-    document.body.appendChild(el);
-    const b = { el, k, x: 0, y: 0, a: 0, sp: 0, target: CFG[k][0] * (.85 + Math.random() * .3), flyer: !!CFG[k][1], rest: 0, turn: 0, on: false };
+    box.appendChild(el);
+    const b = { el, k, n, x: 0, y: 0, a: Math.random() * 6.28, sp: 0, target: CFG[k][0] * (.85 + Math.random() * .3), flyer: !!CFG[k][1], rest: 0, turn: 0, tx: 0, ty: 0, left: 0, on: false, vis: false };
     el.addEventListener('click', () => {
       el.classList.add('is-picked'); b.rest = 0; b.target = 3.2;
       setTimeout(() => { el.classList.remove('is-picked'); b.target = CFG[k][0]; }, 900);
@@ -113,58 +129,94 @@
     return b;
   });
 
-  /* поява: через 10 с - з країв екрана; або раніше - вилазять із «щілини» «Проєктів», коли вона розкрилась */
-  let spawned = false;
-  const spawn = (fromSlit) => {
-    if (spawned) return; spawned = true;
-    const W = innerWidth, H = innerHeight;
-    bugs.forEach((b, i) => {
-      if (fromSlit) {
-        b.x = W / 2 + (Math.random() - .5) * W * .3; b.y = H / 2 + (Math.random() - .5) * 60;
-        b.a = Math.atan2(b.y - H / 2 || (Math.random() - .5), b.x - W / 2) + (Math.random() - .5);
-        b.sp = 1.8 + Math.random(); b.rest = 0;
+  /* наступна ціль: 7 випадкових точок у межах ~півтора екрана вгору-вниз і на всю ширину - беремо ту, що найдалі від інших */
+  const pick = (b) => {
+    let best = null, bd = -1;
+    for (let i = 0; i < 7; i++) {
+      const x = 30 + Math.random() * (W - 60);
+      const y = Math.max(90, Math.min(H - 60, b.y + (Math.random() - .5) * VH * 2.2));
+      if (inZone(x, y)) continue;
+      let d = Math.min(Math.hypot(x - b.x, y - b.y) * .8, 600);
+      for (const o of bugs) if (o !== b && o.on) d = Math.min(d, Math.hypot(x - o.x, y - o.y), Math.hypot(x - o.tx, y - o.ty));
+      if (d > bd) { bd = d; best = [x, y]; }
+    }
+    if (best) { b.tx = best[0]; b.ty = best[1]; }
+    b.left = 420 + Math.random() * 300;   // не дійшов за ~10 с - обере іншу точку
+  };
+
+  const show = (b) => { b.on = true; pick(b); };
+  const start = () => {
+    measure();
+    const n = bugs.length;
+    /* порядок перемішано, щоб однакові не були поруч */
+    bugs.map((b) => [Math.random(), b]).sort((p, q) => p[0] - q[0]).forEach(([, b], i) => {
+      const y0 = H * (i + .25 + Math.random() * .5) / n;   // рівномірно по всій висоті сайту
+      b.y = y0;
+      if (y0 < VH * 1.05) {
+        /* перший екран: виходять з країв через 6 с (якщо людина ще тут) */
+        const side = i % 2;
+        setTimeout(() => {
+          b.x = side ? W + 20 : -20; b.y = 140 + Math.random() * (VH - 240); b.a = side ? Math.PI : 0; show(b);
+        }, 6000 + i * 700);
       } else {
-        const e = i % 4;
-        b.x = e === 1 ? W + 30 : e === 3 ? -40 : 60 + Math.random() * (W - 120);
-        b.y = e === 0 ? H + 30 : e === 2 ? 70 : 120 + Math.random() * (H - 240);
-        b.a = Math.atan2(H / 2 - b.y, W / 2 - b.x); b.sp = 1;
+        b.x = 40 + Math.random() * (W - 80); show(b);
       }
-      setTimeout(() => { b.on = true; b.el.style.display = ''; b.el.animate([{ opacity: 0, scale: .4 }, { opacity: 1, scale: 1 }], { duration: 500, easing: 'ease-out' }); }, i * (fromSlit ? 140 : 600));
     });
   };
-  setTimeout(() => spawn(false), 6000);   // поява через 6 с після завантаження
+  /* не чекаємо картинок і відео: якщо людина гортає одразу, жучки вже на місці */
+  setTimeout(start, 400);
+  addEventListener('resize', measure);
+  setInterval(measure, 3000);
 
-  const MARGIN = 26;
-  let last = performance.now();
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  let last = performance.now(), hold = false;
   const tick = (now) => {
     const dt = Math.min(48, now - last) / 16.67; last = now;
-    const W = innerWidth, H = innerHeight;
-    bugs.forEach((b) => {
-      if (!b.on) return;
-      if (b.rest > 0) { b.rest -= dt; b.sp *= .85; }
-      else if (Math.random() < (b.flyer ? .0008 : .0015) * dt) b.rest = 25 + Math.random() * 55;   // зупиняються рідше й ненадовго
-      b.turn += (Math.random() - .5) * (b.flyer ? .09 : .045) * dt; b.turn *= .9; b.a += b.turn * dt;   // м'якші повороти - не крутяться на місці
-      const cx = b.x - W / 2, cy = b.y - H / 2;
-      if (!b.flyer && Math.abs(cx) < W * .22 && Math.abs(cy) < H * .22) { const ang = Math.atan2(cy, cx); b.a += Math.sin(ang - b.a) * .03 * dt; }
-      const vx = Math.cos(b.a), vy = Math.sin(b.a);
-      if (b.x < MARGIN && vx < .3) b.a += Math.sin(0 - b.a) * .12 * dt;
-      if (b.x > W - MARGIN && vx > -.3) b.a += Math.sin(Math.PI - b.a) * .12 * dt;
-      if (b.y < 70 && vy < .3) b.a += Math.sin(Math.PI / 2 - b.a) * .12 * dt;
-      if (b.y > H - MARGIN && vy > -.3) b.a += Math.sin(-Math.PI / 2 - b.a) * .12 * dt;
-      const dx = b.x - mx, dy = b.y - my, d = Math.hypot(dx, dy);
-      let tgt = b.rest > 0 ? 0 : b.target;
-      if (d < 110) { const away = Math.atan2(dy, dx); b.a += Math.sin(away - b.a) * .35 * dt; tgt = 2.6; b.rest = 0; }
-      b.sp += (tgt - b.sp) * .08 * dt;
-      b.x += Math.cos(b.a) * b.sp * dt; b.y += Math.sin(b.a) * b.sp * dt;
-      b.x = Math.max(-40, Math.min(W + 30, b.x)); b.y = Math.max(-40, Math.min(H + 30, b.y));
-      b.el.classList.toggle('is-still', b.sp < .15);
-      // метелик тримається «спиною догори» й легко погойдується, решта повертаються за напрямком
-      const rot = b.k === 'fly' ? Math.sin(now / 400) * 12 + Math.cos(b.a) * 10 : b.a * 180 / Math.PI + 90;
-      b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
-    });
+    if (!hold) {
+      const sy = scrollY, top = sy - 140, bot = sy + VH + 140;
+      const pmx = mx, pmy = my + sy;
+      for (const b of bugs) {
+        if (!b.on) continue;
+        if (b.rest > 0) { b.rest -= dt; b.sp *= .85; }
+        else if (Math.random() < (b.flyer ? .0008 : .0015) * dt) b.rest = 25 + Math.random() * 55;   // зупиняються нечасто й ненадовго
+        b.left -= dt;
+        const gx = b.tx - b.x, gy = b.ty - b.y;
+        if (gx * gx + gy * gy < 3600 || b.left < 0) pick(b);
+        /* м'який поворот до цілі + легке петляння */
+        b.turn += (Math.random() - .5) * (b.flyer ? .08 : .04) * dt; b.turn *= .9;
+        b.a += b.turn * dt + wrap(Math.atan2(gy, gx) - b.a) * (b.flyer ? .03 : .022) * dt;
+        let tgt = b.rest > 0 ? 0 : b.target;
+        const vis = b.y > top && b.y < bot;
+        if (vis) {
+          /* не збиватись докупи */
+          for (const o of bugs) if (o !== b && o.on) {
+            const ox = b.x - o.x, oy = b.y - o.y, q = ox * ox + oy * oy;
+            if (q < 16900 && q > 1) b.a += wrap(Math.atan2(oy, ox) - b.a) * .05 * dt;
+          }
+          const dx = b.x + 21 - pmx, dy = b.y + 21 - pmy;
+          if (dx * dx + dy * dy < 12100) { b.a += wrap(Math.atan2(dy, dx) - b.a) * .35 * dt; tgt = 2.8; b.rest = 0; }
+        }
+        b.sp += (tgt - b.sp) * .08 * dt;
+        b.x += Math.cos(b.a) * b.sp * dt; b.y += Math.sin(b.a) * b.sp * dt;
+        b.x = Math.max(-50, Math.min(W + 20, b.x)); b.y = Math.max(60, Math.min(H - 50, b.y));
+        /* малюємо лише тих, кого видно */
+        if (vis !== b.vis) {
+          b.vis = vis; b.el.style.display = vis ? '' : 'none';
+          if (vis && !b.seen) { b.seen = 1; b.el.animate([{ opacity: 0, scale: .4 }, { opacity: 1, scale: 1 }], { duration: 500, easing: 'ease-out' }); }
+        }
+        if (!vis) continue;
+        const z = inZone(b.x + 21, b.y + 21);
+        if (z !== b.z) { b.z = z; b.el.style.pointerEvents = z ? 'none' : ''; }
+        const st = b.sp < .15;
+        if (st !== b.st) { b.st = st; b.el.classList.toggle('is-still', st); }
+        // метелик тримається «спиною догори» й легко погойдується, решта повертаються за напрямком
+        const rot = b.k === 'fly' ? Math.sin(now / 400) * 12 + Math.cos(b.a) * 10 : b.a * 180 / Math.PI + 90;
+        b.el.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+      }
+    }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-  new MutationObserver(() => bugs.forEach((b) => { if (b.on) b.el.style.display = document.documentElement.classList.contains('cs-open') ? 'none' : ''; }))
+  new MutationObserver(() => { hold = document.documentElement.classList.contains('cs-open'); box.style.display = hold ? 'none' : ''; })
     .observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 })();

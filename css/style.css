@@ -1153,3 +1153,46 @@ a { color: inherit; }
 /* 1.12: листя за фото - окремим шаром, щоб не перемальовувалось при прокрутці (мерехтіння на телефоні) */
 .fg-wrap { will-change: transform; backface-visibility: hidden; }
 @media (hover: none), (pointer: coarse) { .fg-wrap { transform: none; transition: none; } }
+
+/* ---------- Насіннєвий папір на етикетках (3.12): волокна, втиснута папороть, пелюстки, насінини + рваний край ---------- */
+.tag, .pc__tag, .cs__tag { background: none; isolation: isolate; border-radius: 4px; box-shadow: 0 16px 26px -12px rgba(0,0,0,.6), 0 2px 7px rgba(0,0,0,.28); color: #10291D; }
+.cs__tag { position: relative; }
+.tag::before, .pc__tag::before, .cs__tag::before { content: ""; position: absolute; inset: -4px; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(165deg, rgba(255,255,255,.42), transparent 38%, rgba(122,88,44,.2)),
+    url(../assets/paper/nasinnia.webp) var(--pp, 0 0) / 320px;
+  -webkit-mask: url(../assets/paper/krai.svg) 0 0 / 100% 100% no-repeat; mask: url(../assets/paper/krai.svg) 0 0 / 100% 100% no-repeat; }
+/* світла тема: папір трохи світліший, щоб не сірів на шавлії */
+[data-palette="sage"] :is(.tag, .pc__tag, .cs__tag)::before { filter: brightness(1.04); }
+/* люверс: рожеве колечко з відблиском */
+.tag__hole { box-shadow: inset 0 1px 2px rgba(0,0,0,.6), 0 0 0 2.5px var(--rose-b), 0 0 0 3px rgba(110,34,54,.45), 0 2px 3px 2px rgba(0,0,0,.18); }
+.tag__head { opacity: .78; }
+.tag__latin { font-weight: 700; }
+.tag__latin span { opacity: .8; }
+.tag__name { opacity: .85; }
+.tag__rows dt { opacity: .66; }
+.tag__sketch { opacity: .6; }
+.tag { --pp: -32px 9px; }            /* папороть - у вільному куті справа */
+.pc__tag-h { opacity: .78; }
+.pc__latin { font-weight: 700; }
+.cs__tag { --pp: -150px -160px; }
+.cs__tag .label { opacity: .78; color: inherit; }
+/* у кожної колби - свій шматок аркуша: рослинка біля правого краю, під літери не заходить */
+.pc__tag { padding-right: 42px; }
+.pc:nth-child(1) { --pp: right -40px top -35px; } .pc:nth-child(2) { --pp: right -240px top -228px; } .pc:nth-child(3) { --pp: right -18px top -187px; } .pc:nth-child(4) { --pp: right -136px top 10px; }
+.pc:nth-child(5) { --pp: right -252px top -214px; } .pc:nth-child(6) { --pp: right -22px top -200px; } .pc:nth-child(7) { --pp: right -110px top -262px; } .pc:nth-child(8) { --pp: right -50px top -58px; }
+
+/* підписи під назвами проєктів - трошки темніші (3.12) */
+.pc__who { opacity: 1; color: color-mix(in srgb, var(--ink) 54%, transparent); }
+[data-palette="sage"] .pc__who { color: color-mix(in srgb, var(--ink) 62%, transparent); }
+
+/* стрілка «догори»: на сторінці й у вікні проєкту */
+.to-top { position: fixed; z-index: 45; right: clamp(14px, 2.4vw, 32px); bottom: clamp(14px, 2.4vw, 28px); display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: color-mix(in srgb, var(--bg-2) 94%, transparent);
+  box-shadow: 0 12px 24px -12px rgba(0,0,0,.6); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(12px);
+  transition: opacity .3s, visibility .3s, transform .35s cubic-bezier(.2,.8,.2,1), background .25s, color .25s, border-color .25s; }
+.to-top.is-on { opacity: 1; visibility: visible; transform: none; }
+.to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .to-top:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } }
+.to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 959px) { .tag { --pp: -84px -12px; padding-left: 22px; } .tag__hole { left: 6px; width: 7px; height: 7px; } }

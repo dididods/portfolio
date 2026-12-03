@@ -299,6 +299,14 @@
     addEventListener('resize', apply);
   };
 
+  /* ---------- стрілка «догори» ---------- */
+  const toTop = document.querySelector('body > .to-top');
+  if (toTop) {
+    const seen = () => toTop.classList.toggle('is-on', scrollY > innerHeight * 1.6);
+    addEventListener('scroll', seen, { passive: true }); seen();
+    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+  }
+
   heroIntro();
   projectsReveal();
 
