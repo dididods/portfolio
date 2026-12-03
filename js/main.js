@@ -135,7 +135,7 @@
       setTimeout(() => { root.classList.add('is-idle'); updateSize(); /* retype() - відкладено, 30.11 */ }, 5600);
     });
   };
-  const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]) : Promise.resolve();
+  const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 250))]) : Promise.resolve();
   fontsReady.then(start);
 
   /* ---------- Перший екран: великий заголовок -> поточний вигляд при прокрутці ---------- */

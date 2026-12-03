@@ -4,7 +4,7 @@
   const P = 'assets/projects/';
   const CASES = [
     {
-      id: 'zaklady', color: '#E8742B', show: { k: 'dp', desk: P + 'zaklady/zaklady-blok-hero.webp', phone: P + 'zaklady/zaklady-phone-1.webp' }, name: 'Заклади під ключ', latin: 'Clavis culinaria', ua: 'Ключ кулінарний',
+      id: 'zaklady', color: '#E8742B', show: { k: 'dp', desk: P + 'zaklady/zaklady-blok-hero-kartka.webp', phone: P + 'zaklady/zaklady-phone-1-kartka.webp' }, name: 'Заклади під ключ', latin: 'Clavis culinaria', ua: 'Ключ кулінарний',
       type: 'Лендинг', who: 'для бренд-шефа, який відкриває заклади під ключ по всій Україні',
       cover: P + 'zaklady/zaklady-blok-hero.webp', size: 'big',
       task: 'До шефа приходять ті, в кого є ідея, бажання і гроші. Вони бояться витратити купу грошей і часу на переробки й на недосвідчену людину, після якої доведеться докладати ще.',
@@ -28,7 +28,7 @@
       ],
     },
     {
-      id: 'finansy', color: '#4A78F0', show: { k: 'dp', desk: P + 'finansy/finansy-blok-hero.webp', phone: P + 'finansy/finansy-phone-1.webp' }, name: 'Clearbook', latin: 'Claritas numerica', ua: 'Ясність числова',
+      id: 'finansy', color: '#4A78F0', show: { k: 'dp', desk: P + 'finansy/finansy-blok-hero-kartka.webp', phone: P + 'finansy/finansy-phone-1-kartka.webp' }, name: 'Clearbook', latin: 'Claritas numerica', ua: 'Ясність числова',
       type: 'Сайт-концепт', who: 'бухгалтерський супровід для ФОП і ТОВ',
       cover: P + 'finansy/finansy-blok-hero.webp',
       task: 'Бухгалтерію купують із тривогою: страшно штрафів і «відписок» замість допомоги. Відгуків і цін немає, тож довіру треба дати без них.',
@@ -50,7 +50,7 @@
       ],
     },
     {
-      id: 'tobi', color: '#F07AA8', show: { k: 'pp', a: P + 'tobi/tobi-klientka-1-poslugy.webp', b: P + 'tobi/tobi-maistrynia-1-den.webp' }, name: 'Тобі', latin: 'Taenia rosea', ua: 'Стрічка рожева',
+      id: 'tobi', color: '#F07AA8', show: { k: 'pp', a: P + 'tobi/tobi-klientka-1-poslugy-kartka.webp', b: P + 'tobi/tobi-maistrynia-1-den-kartka.webp' }, name: 'Тобі', latin: 'Taenia rosea', ua: 'Стрічка рожева',
       type: 'Вебзастосунок', who: 'запис до майстрині манікюру, яка вела все в нотатках',
       cover: P + 'tobi/tobi-kompozytsiia.webp', pos: '50% 50%',
       task: 'Зробити простіше за нотатки, інакше застосунок не приживеться.',
@@ -68,7 +68,7 @@
       ],
     },
     {
-      id: 'zarizh', color: '#F2C230', show: { k: 'pp', a: P + 'zarizh/zarizh-mobile-start.webp', b: P + 'zarizh/zarizh-kartka-1.webp' }, name: 'Кого сьогодні заріжемо?', latin: 'Pullus ferox', ua: 'Курча небезпечне',
+      id: 'zarizh', color: '#F2C230', show: { k: 'pp', a: P + 'zarizh/zarizh-mobile-start-kartka.webp', b: P + 'zarizh/zarizh-kartka-1-kartka.webp' }, name: 'Кого сьогодні заріжемо?', latin: 'Pullus ferox', ua: 'Курча небезпечне',
       type: 'Інтерактив', who: 'гра для сторіс · Interactive concepts №1',
       cover: P + 'zarizh/zarizh-kartka-1.webp', pos: '50% 30%',
       taskTitle: 'Що стоїть за ним',
@@ -87,7 +87,7 @@
       ],
     },
     {
-      id: 'buket', color: '#8DB86A', show: { k: 'dp', desk: P + 'buket/buket-blok-hero.webp', phone: P + 'buket/buket-phone-1.webp' }, name: 'Букет власноруч', study: true, latin: 'Fasciculus propria manu', ua: 'Букет власноруч',
+      id: 'buket', color: '#8DB86A', show: { k: 'dp', desk: P + 'buket/buket-blok-hero-kartka.webp', phone: P + 'buket/buket-phone-1-kartka.webp' }, name: 'Букет власноруч', study: true, latin: 'Fasciculus propria manu', ua: 'Букет власноруч',
       type: 'Лендинг', who: 'майстер-клас з флористики для новачків',
       cover: P + 'buket/buket-blok-hero.webp',
       task: 'Зняти страх «у мене не вийде».',
@@ -106,7 +106,7 @@
       ],
     },
     {
-      id: 'chystota', color: '#3A9AD9', show: { k: 'dp', desk: P + 'chystota/chystota-blok-hero.webp', phone: P + 'chystota/chystota-phone-1.webp' }, name: 'Чистота за годину', study: true, latin: 'Munditia rapida', ua: 'Чистота швидка',
+      id: 'chystota', color: '#3A9AD9', show: { k: 'dp', desk: P + 'chystota/chystota-blok-hero-kartka.webp', phone: P + 'chystota/chystota-phone-1-kartka.webp' }, name: 'Чистота за годину', study: true, latin: 'Munditia rapida', ua: 'Чистота швидка',
       type: 'Лендинг', who: 'клінінг квартир і офісів',
       cover: P + 'chystota/chystota-blok-hero.webp',
       task: 'Відповісти на «скільки, як швидко і чи можна довіряти» раніше, ніж людина піде порівнювати.',
@@ -125,7 +125,7 @@
       ],
     },
     {
-      id: 'gaid', color: '#A889F0', show: { k: 'sp', desk: P + 'gaid/gaid-rozvorot-1.webp' }, name: 'АстроПодаруночки', latin: 'Donum astrale', ua: 'Подарунок зоряний',
+      id: 'gaid', color: '#A889F0', show: { k: 'sp', desk: P + 'gaid/gaid-rozvorot-1-kartka.webp' }, name: 'АстроПодаруночки', latin: 'Donum astrale', ua: 'Подарунок зоряний',
       type: 'Гайд', who: 'як обрати подарунок за натальною картою',
       cover: P + 'gaid/gaid-rozvorot-1.webp',
       task: 'Складну тему подати так, щоб нею скористались за 5 хвилин.',
@@ -142,7 +142,7 @@
       ],
     },
     {
-      id: 'kreatyvy', color: '#EF5A64', show: { k: 'dd', desk: P + 'kreatyvy/kavun-1.webp', b: P + 'kreatyvy/kulia-1.webp' }, name: 'Креативи', latin: 'Citrullus non simplex', ua: 'Кавун непростий · Куля нічна',
+      id: 'kreatyvy', color: '#EF5A64', show: { k: 'dd', desk: P + 'kreatyvy/kavun-1-kartka.webp', b: P + 'kreatyvy/kulia-1-kartka.webp' }, name: 'Креативи', latin: 'Citrullus non simplex', ua: 'Кавун непростий · Куля нічна',
       type: 'Візуальні етюди', who: 'перший екран і ілюстрація', size: 'wide',
       cover: P + 'kreatyvy/kavun-prezentatsiia.webp', pos: '50% 20%',
       parts: [
@@ -213,7 +213,7 @@
       <div class="cs__body">
         <div class="cs__info">
           <div class="cs__tag"><span class="label">Вид · ${esc(c.type)}</span><p class="cs__latin">${esc(c.latin)}</p><p class="cs__ua">укр. ${esc(c.ua)}</p></div>
-          <h3 class="cs__title">${esc(c.name)}</h3>
+          <h3 class="cs__title${/\S{14,}/.test(c.name) ? ' cs__title--long' : ''}">${esc(c.name)}</h3>
           <p class="cs__who">${esc(c.type)}${c.study ? ', навчальна робота' : ''} · ${esc(c.who)}</p>
           ${c.task ? `<div class="cs__part"><h4>${esc(c.taskTitle || 'Задача')}</h4><p>${esc(c.task)}</p></div>` : ''}
           ${dec ? `<div class="cs__part"><h4>Рішення - і чому так</h4><ul class="cs__list">${dec}</ul></div>` : ''}
