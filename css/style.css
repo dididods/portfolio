@@ -855,7 +855,7 @@ a { color: inherit; }
 /* ---------- Вікно проєкту ---------- */
 .cs { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); background: var(--bg);
   overflow-y: auto; overscroll-behavior: contain; }
-.cs::backdrop { background: rgba(5,12,9,.6); backdrop-filter: blur(6px); }
+.cs::backdrop { background: transparent; }
 .cs[open] { animation: csIn .5s cubic-bezier(.2,.8,.2,1); }
 .cs.is-closing { animation: csOut .26s ease forwards; }
 @keyframes csIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
@@ -1085,9 +1085,10 @@ a { color: inherit; }
 .pc__dome { aspect-ratio: auto; width: 86cqw; height: 124cqw; margin-left: 7cqw; background: none; box-shadow: none; overflow: hidden;
   border-radius: 50% 50% 6px 6px / 36% 36% 6px 6px; }
 .pc__glow { background: radial-gradient(62% 50% at 50% 74%, color-mix(in srgb, var(--c) 60%, transparent), transparent 72%); }
-.pc::before { display: none; }
-.pc__base { position: absolute; z-index: 1; left: -4.5cqw; top: 105cqw; width: 109cqw; height: auto; max-width: none; pointer-events: none;
-  filter: drop-shadow(0 18px 18px rgba(0,0,0,.45)); }
+/* тінь підставки - простим градієнтом (фільтр drop-shadow гальмував рух) */
+.pc::before { z-index: 0; left: -3cqw; right: -3cqw; top: 130cqw; height: 24cqw; box-shadow: none; background: radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,.34) 55%, transparent); }
+.pc { isolation: isolate; }
+.pc__base { position: absolute; z-index: 1; left: -4.5cqw; top: 105cqw; width: 109cqw; height: auto; max-width: none; pointer-events: none; }
 .pc__scene { z-index: 2; aspect-ratio: auto; height: 124cqw; }
 .pc__glass { position: absolute; z-index: 3; left: 7cqw; top: 0; width: 86cqw; height: auto; max-width: none; pointer-events: none; }
 [data-palette="sage"] .pc__glass { filter: brightness(.9) contrast(1.15); }
@@ -1103,7 +1104,20 @@ a { color: inherit; }
 .pc:hover .pc__scene .pd--l { transform: rotate(-3deg) translateY(-12px); }
 .pc__tag { top: calc(124cqw + 2px); z-index: 4; }
 .pc__foot { padding-top: calc(24cqw + 16px); }
-.pc__foot .pc__go { position: static; align-self: center; }   /* стрілка - у своїй колонці, не налазить на підпис */
+.pc__foot .pc__go { position: static; align-self: center; background: none; color: var(--ink); }   /* стрілка - у своїй колонці, не налазить на підпис */
+
+/* натиск на колбу (3.12): скло підіймається з підставки й відхиляється, екрани випливають, сяйво розливається в опис */
+.pc__glass { will-change: translate, rotate; } .pc__scene { will-change: translate, scale; } .pc__glow { will-change: opacity; }   /* готові шари: браузер не перемальовує картки в момент натиску */
+.pc__glass { transform-origin: 2% 97%; transition: translate .7s cubic-bezier(.45,0,.15,1), rotate .75s cubic-bezier(.45,0,.15,1) .06s; }
+.pc__scene { transform-origin: 50% 70%; transition: translate .7s cubic-bezier(.45,0,.15,1), scale .7s cubic-bezier(.45,0,.15,1); }
+.pc.is-open .pc__glass { translate: -2cqw -8cqw; rotate: -10deg; }
+.pc.is-open .pc__scene { translate: 0 -5cqw; scale: 1.07; transition-delay: .16s; }
+.pc.is-open .pc__glow { opacity: 1; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pc:not(.is-open):hover .pc__glass { translate: 0 -2cqw; }   /* натяк: колба відкривається */
+}
+.pc-flood { position: fixed; z-index: 200; width: 30vmax; height: 30vmax; margin: -15vmax 0 0 -15vmax; border-radius: 50%; opacity: 0; pointer-events: none; will-change: transform, opacity;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 14%, var(--bg)) 0%, var(--bg) 45%, color-mix(in srgb, var(--c) 26%, var(--bg)) 72%, color-mix(in srgb, var(--c) 18%, transparent) 88%, transparent 100%); }
 
 /* службовий режим для скріншотів (?still) */
 .still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }

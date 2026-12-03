@@ -190,10 +190,10 @@
   let cur = 0;
   const fig = (g) => {
     const cap = g.cap ? `<figcaption>${esc(g.cap)}</figcaption>` : '';
-    if (g.t === 'phones') return `<figure class="cs-g cs-g--phones">${g.src.map((s) => `<span class="cs-phone"><img src="${s}" alt="" loading="lazy"></span>`).join('')}${cap}</figure>`;
-    if (g.t === 'pair') return `<figure class="cs-g cs-g--pair">${g.src.map((s) => `<span class="cs-shot"><img src="${s}" alt="" loading="lazy"></span>`).join('')}${cap}</figure>`;
+    if (g.t === 'phones') return `<figure class="cs-g cs-g--phones">${g.src.map((s) => `<span class="cs-phone"><img src="${s}" alt="" loading="lazy" decoding="async"></span>`).join('')}${cap}</figure>`;
+    if (g.t === 'pair') return `<figure class="cs-g cs-g--pair">${g.src.map((s) => `<span class="cs-shot"><img src="${s}" alt="" loading="lazy" decoding="async"></span>`).join('')}${cap}</figure>`;
     if (g.t === 'video') return `<figure class="cs-g"><span class="cs-shot"><video src="${g.src}"${g.poster ? ` poster="${g.poster}"` : ''} width="1280" height="600" muted loop playsinline preload="none"></video></span>${cap}</figure>`;
-    return `<figure class="cs-g"><span class="cs-shot"><img src="${g.src}" alt="" loading="lazy"></span>${cap}</figure>`;
+    return `<figure class="cs-g"><span class="cs-shot"><img src="${g.src}" alt="" loading="lazy" decoding="async"></span>${cap}</figure>`;
   };
   const render = (i) => {
     cur = (i + CASES.length) % CASES.length;
@@ -232,9 +232,11 @@
   /* відео вантажиться й грає лише тоді, коли догорнули до нього (видно хоча б половину);
      пішло з екрана - пауза, повернулись - грає далі. При «зменшити рух» - постер і кнопки */
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let shownAt = -1e4;
   const vio = 'IntersectionObserver' in window ? new IntersectionObserver((ents) => ents.forEach(({ target: v, isIntersecting: on }) => {
     if (!on || !dlg.open) { v.pause(); return; }
-    v.play().catch(() => { v.controls = true; });
+    /* спершу плавно з'являється опис, потім стартує відео */
+    setTimeout(() => { if (dlg.open && v.isConnected) v.play().catch(() => { v.controls = true; }); }, Math.max(0, shownAt + 700 - performance.now()));
   }), { threshold: 0.5 }) : null;
   const watchVideos = () => {
     if (vio) vio.disconnect();
@@ -244,12 +246,40 @@
       if (vio) vio.observe(v); else if (dlg.open) v.play().catch(() => { v.controls = true; });
     });
   };
-  const open = (i) => {
-    render(i);
-    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('cs-open'); }
+  const show = () => {
+    if (!dlg.open) { shownAt = performance.now(); dlg.showModal(); document.documentElement.classList.add('cs-open'); }
   };
-  const close = () => { dlg.classList.add('is-closing'); setTimeout(() => { dlg.close(); dlg.classList.remove('is-closing'); }, 260); };
-  dlg.addEventListener('close', () => { document.documentElement.classList.remove('cs-open'); dlg.querySelectorAll('video').forEach((v) => v.pause()); });
+  /* натиск на колбу: скло підіймається й відхиляється, екрани випливають, сяйво проєкту
+     розливається на весь екран - і з нього з'являється опис. Лише transform/opacity, без нових файлів.
+     Закрили вікно - колба сама опускається назад. */
+  const flood = document.createElement('span');
+  flood.className = 'pc-flood';
+  flood.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(flood);
+  let jar = null, busy = false;
+  const open = (i, card) => {
+    if (busy) return;
+    render(i);
+    if (!card || still.matches || document.documentElement.classList.contains('still') || !flood.animate) { show(); return; }
+    busy = true; jar = card;
+    /* поки колба відкривається, тихо довантажуємо перший кадр опису */
+    const g = (CASES[i].gallery || [])[0];
+    const first = g && (g.poster || (Array.isArray(g.src) ? g.src[0] : g.t !== 'video' && g.src));
+    if (first) setTimeout(() => { new Image().src = first; }, 120);
+    const d = card.querySelector('.pc__dome').getBoundingClientRect();
+    flood.style.setProperty('--c', CASES[i].color);
+    flood.style.left = `${d.left + d.width / 2}px`;
+    flood.style.top = `${d.top + d.height * .62}px`;
+    card.classList.add('is-open');
+    flood.animate([{ opacity: 0, transform: 'scale(.35)' }, { opacity: .9, transform: 'scale(1.9)', offset: .35 }, { opacity: 1, transform: 'scale(9)' }],
+      { duration: 620, delay: 430, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'both' });
+    setTimeout(() => { show(); busy = false; }, 780);
+  };
+  const close = () => { flood.getAnimations?.().forEach((n) => n.cancel()); dlg.classList.add('is-closing'); setTimeout(() => { dlg.close(); dlg.classList.remove('is-closing'); }, 260); };
+  dlg.addEventListener('close', () => { document.documentElement.classList.remove('cs-open');
+    flood.getAnimations?.().forEach((n) => n.cancel());
+    if (jar) { jar.classList.remove('is-open'); jar = null; }
+    dlg.querySelectorAll('video').forEach((v) => v.pause()); });
   dlg.addEventListener('click', (e) => {
     const go = e.target.closest('[data-go]');
     if (go) { render(cur + Number(go.dataset.go)); return; }
@@ -261,5 +291,5 @@
     if (e.key === 'ArrowRight') render(cur + 1);
     if (e.key === 'ArrowLeft') render(cur - 1);
   });
-  grid.addEventListener('click', (e) => { const b = e.target.closest('.pc'); if (b) open(Number(b.dataset.i)); });
+  grid.addEventListener('click', (e) => { const b = e.target.closest('.pc'); if (b) open(Number(b.dataset.i), b); });
 })();
