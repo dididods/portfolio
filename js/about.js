@@ -16,12 +16,18 @@
     msg.hidden = false;
   };
 
-  /* ---------- телефон будь-якої країни (міжнародний формат: + код країни, усього 8-15 цифр) ---------- */
+  /* ---------- контакт: @нік у Telegram або телефон будь-якої країни (+ код країни, усього 8-15 цифр) ---------- */
   const tel = form.contact;
   const hint = form.querySelector('.ab-field__hint');
   const CODES = /^(?:1|7|2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58]|21[12368]|2[2-6]\d|29[01789]|35\d|37\d|38[0-35-79]|42[013]|50\d|59\d|67[02-9]|68[0-35-9]|69[0-2]|85[02356]|88[06]|96[0-8]|97[0-7]|99[2-68])/;
   const EXACT = [['380', 12], ['48', 11], ['1', 11], ['7', 11]];   /* країни з точною довжиною номера */
-  const T_TEL = 'Тут потрібен номер телефону з кодом країни, наприклад +380 67 123 45 67.';
+  const T_TEL = 'Напиши @нік у Telegram або номер телефону з кодом країни, наприклад +380 67 123 45 67.';
+  const OKCH = /[^\w@+()\-.\s\/:]/;   /* дозволені знаки: латиниця, цифри, _ @ + ( ) - . / : пробіл */
+  /* нік Telegram: 5-32 знаки, латиниця, цифри, _, починається з літери; t.me/нік теж підходить */
+  const nick = (v) => {
+    const m = v.trim().match(/^(?:https?:\/\/)?(?:t\.me\/|telegram\.me\/|@)?([A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9])$/);
+    return m && /[A-Za-z@\/]/.test(v) && !/__/.test(m[1]) ? '@' + m[1] : '';
+  };
   /* повертає +цифри або '' */
   const phone = (v) => {
     if (/[^\d+()\-.\s]/.test(v)) return '';
@@ -36,15 +42,16 @@
     if (/(\d)\1{6,}/.test(d)) return '';                               /* 0000000 */
     return '+' + d;
   };
+  const contactOf = (v) => (/[A-Za-z@\/]/.test(v) ? nick(v) : phone(v));
   const pretty = (p) => (p.startsWith('+380') ? p.replace(/^(\+380)(\d\d)(\d{3})(\d\d)(\d\d)$/, '$1 $2 $3 $4 $5') : p);
   const warn = (on) => { hint.hidden = !on; if (on) hint.textContent = T_TEL; tel.setAttribute('aria-invalid', on); tel.closest('.ab-field').classList.toggle('is-bad', on); };
   /* букви, @ тощо просто не вводяться, а підказка пояснює чому */
-  tel.addEventListener('beforeinput', (e) => { if (e.data && /[^\d+()\-.\s]/.test(e.data) && e.inputType === 'insertText') { e.preventDefault(); warn(true); } });
+  tel.addEventListener('beforeinput', (e) => { if (e.data && OKCH.test(e.data) && e.inputType === 'insertText') { e.preventDefault(); warn(true); } });
   tel.addEventListener('input', () => {
-    const clean = tel.value.replace(/[^\d+()\-.\s]/g, '').replace(/(?!^)\+/g, '');
+    const clean = tel.value.replace(new RegExp(OKCH.source, 'g'), '');
     if (clean !== tel.value) { tel.value = clean; setTimeout(() => warn(true)); } else warn(false);
   });
-  tel.addEventListener('blur', () => { const p = phone(tel.value); if (p) tel.value = pretty(p); else if (tel.value.trim()) warn(true); });
+  tel.addEventListener('blur', () => { const p = contactOf(tel.value); if (p) tel.value = pretty(p); else if (tel.value.trim()) warn(true); });
 
   form.addEventListener('input', (e) => e.target.closest('.ab-field')?.classList.remove('is-bad'));
 
@@ -52,7 +59,7 @@
     e.preventDefault();
     const idea = form.idea.value.trim();
     const typed = form.contact.value.trim();
-    const contact = phone(typed);
+    const contact = contactOf(typed);
     /* порожні поля - підсвітити й поставити курсор у перше */
     form.querySelectorAll('.ab-field').forEach((f) => f.classList.remove('is-bad'));
     const empty = [[form.idea, idea], [form.contact, contact]].filter(([, v]) => !v).map(([el]) => el);
