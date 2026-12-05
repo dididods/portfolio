@@ -656,7 +656,7 @@ a { color: inherit; }
 
 
 /* 2. Перо малює стебло під словом: точки - квадратики, як у Ілюстраторі, вибрана залита */
-.wfx--pen { left: -.02em; top: .36em; max-width: none; width: calc((100% + .22em) * 400 / 300); height: auto; aspect-ratio: 400 / 110; }
+.wfx--pen { left: -.02em; top: .36em; max-width: none; width: 4.688em; /* фіксовано = ширина «форма» (3.296em + .22em) * 400/300, щоб на /en/ («form») листочок не з'їжджав */ height: auto; aspect-ratio: 400 / 110; }
 .wfx-path { stroke-width: 2.6; }
 .wfx-handles path { stroke: var(--tool); stroke-width: 1.2; fill: none; }
 .wfx-handles circle { fill: var(--tool); }
