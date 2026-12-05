@@ -38,6 +38,7 @@
   margin: 0 0 .7rem; font-family: var(--f-accent); font-style: italic; font-weight: 600;
   font-size: 1.32rem; line-height: 1.15; color: var(--sage-a);
 }
+.ab-me__quote b { font-weight: 700; }   /* «Між», «і «ось це воно»» - трошки жирніше (Діана, 5.12) */
 .ab-me__p { margin: 0; color: var(--ink-soft); font-size: .93rem; line-height: 1.55; }
 .ab-me__p + .ab-me__p { margin-top: .55rem; }
 .ab-me__p b { color: var(--ink); font-weight: 600; }
