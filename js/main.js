@@ -156,7 +156,8 @@
     const sub = h1.querySelector('.line--sub');
     const fades = [...document.querySelectorAll('.hero__eyebrow, .hero__body')];
     fades.concat(sub ? [sub] : []).forEach((el) => { el.style.transition = 'none'; });
-    words.forEach((w) => { w.style.display = 'inline-block'; w.style.transformOrigin = '0 0'; w.style.willChange = 'transform'; });
+    // transitionProperty: позицію слів веде лише скрипт (інакше CSS-перехід «форми» плавно доїжджає, і замір посеред руху ламає старт); поява - лише прозорістю
+    words.forEach((w) => { w.style.display = 'inline-block'; w.style.transformOrigin = '0 0'; w.style.willChange = 'transform'; w.style.transitionProperty = 'opacity'; });
     const line1 = h1.querySelector('.line > span');
     const label = sel && sel.querySelector('span');
     let g = null;
@@ -165,18 +166,28 @@
       h1.style.transform = 'none'; vis.style.transform = 'none';
       const desk = innerWidth >= 960;
       const fs = parseFloat(getComputedStyle(line1).fontSize);
-      const rs = words.map((w) => w.getBoundingClientRect());
+      // рядок може ще «виїжджати» знизу (анімація появи) - віднімаємо його поточний зсув, інакше старт опиниться під шапкою
+      const rs = words.map((w) => {
+        const r = w.getBoundingClientRect(), ln = w.closest('.line > span');
+        const dy = ln && ln !== w ? new DOMMatrix(getComputedStyle(ln).transform).m42 : 0;
+        return { left: r.left, top: r.top - dy, width: r.width, height: r.height };
+      });
       const left = h1.getBoundingClientRect().left;
       if (desk) {
-        // старт: три рядки зліва, великі, не заходять на фото
+        // старт: три рядки зліва, великі, не заходять на фото й не налазять на шапку
         const vr = vis.getBoundingClientRect();
         const colW = vr.left - vr.width * .52 - 40 - left;
         const maxW = Math.max(...rs.map((r) => r.width));
         const lineH = fs * 1.02;
-        const S = Math.min(colW / maxW, (innerHeight - 170) / (lineH * 3.15), 2.4);
-        const blockH = lineH * S * 3;
         const steps = [0, lineH, lineH * 1.8];                  // три рядки (у «форми» свій кегль)
-        const y0 = Math.max(96, (innerHeight - blockH) / 2 + 20);
+        const navB = document.querySelector('.nav')?.getBoundingClientRect().bottom || 78;
+        const top0 = navB + 44;                                 // відступ від шапки
+        const block1 = steps[2] + rs[2].height * 1.35;          // висота трьох рядків разом з лінією під «формою»
+        // англійські слова короткі - без стелі заголовок роздувається; стеля = 15% висоти екрана
+        const capEn = document.documentElement.lang === 'en' ? innerHeight * .15 / fs : Infinity;
+        const S = Math.min(colW / maxW, (innerHeight - top0 - 48) / block1, 2.4, capEn);
+        const blockH = block1 * S;
+        const y0 = Math.max(top0, (innerHeight - blockH) / 2 + 10);
         const top1 = rs[0].top;                                 // верх першого рядка в готовому вигляді
         const k0 = rs.map((r, i) => ({ x: left - r.left, y: y0 + steps[i] * S - r.top, s: S }));      // старт
         const k1 = rs.map((r, i) => ({ x: left - r.left, y: top1 + steps[i] - r.top, s: 1 }));        // три рядки, звичайний розмір
