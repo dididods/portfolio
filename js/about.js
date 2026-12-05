@@ -7,8 +7,8 @@
   const btn = form.querySelector('.ab-form__btn');
   const endpoint = form.dataset.endpoint;
 
-  const OK = 'Ідея вже в мене. Напишу в Telegram, щойно розберу - зазвичай того ж дня.';
-  const ERR = 'Не вдалося надіслати. Спробуй ще раз або напиши напряму в Telegram <a href="https://t.me/thisisdi" target="_blank" rel="noopener">@thisisdi</a>.';
+  const OK = 'Ідея вже в мене. Напишу в Telegram, щойно розберу - зазвичай того ж дня.';
+  const ERR = 'Не вдалося надіслати. Спробуй ще раз або напиши напряму в Telegram <a href="https://t.me/thisisdi" target="_blank" rel="noopener">@thisisdi</a>.';
 
   const show = (html, ok) => {
     msg.innerHTML = html;
@@ -21,7 +21,7 @@
   const hint = form.querySelector('.ab-field__hint');
   const CODES = /^(?:1|7|2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58]|21[12368]|2[2-6]\d|29[01789]|35\d|37\d|38[0-35-79]|42[013]|50\d|59\d|67[02-9]|68[0-35-9]|69[0-2]|85[02356]|88[06]|96[0-8]|97[0-7]|99[2-68])/;
   const EXACT = [['380', 12], ['48', 11], ['1', 11], ['7', 11]];   /* країни з точною довжиною номера */
-  const T_TEL = 'Напиши @нік у Telegram або номер телефону з кодом країни, наприклад +380 67 123 45 67.';
+  const T_TEL = 'Напиши @нік у Telegram або номер телефону з кодом країни, наприклад +380 67 123 45 67.';
   const OKCH = /[^\w@+()\-.\s\/:]/;   /* дозволені знаки: латиниця, цифри, _ @ + ( ) - . / : пробіл */
   /* нік Telegram: 5-32 знаки, латиниця, цифри, _, починається з літери; t.me/нік теж підходить */
   const nick = (v) => {
