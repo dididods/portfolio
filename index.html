@@ -23,9 +23,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- для Google: хто я -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Діана","jobTitle":"Digital designer","description":"Проєктую сайти й цифрові продукти для тих, хто запускається або росте.","url":"https://dididods.github.io/portfolio/","image":"https://dididods.github.io/portfolio/assets/og.jpg","knowsAbout":["Вебдизайн","UX/UI","Цифрові продукти"],"sameAs":["https://t.me/thisisdi","https://www.instagram.com/didi.ods/","https://www.threads.net/@didi.ods"]}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
+  <!-- шрифти з власного сервера (css/fonts.css); заздалегідь - ті, що потрібні першому екрану -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/unbounded-cyrillic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-cyrillic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-italic-cyrillic.woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=1">
   <link rel="preload" as="image" href="assets/diana.webp" type="image/webp" fetchpriority="high">
   <link rel="preload" as="script" href="js/main.js?v=116">
   <link rel="stylesheet" href="css/style.css?v=123">
