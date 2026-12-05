@@ -139,7 +139,7 @@
   <script>(function(){var en=/\/en(\/|$)/.test(location.pathname);try{en=en||localStorage.getItem('lang')==='en'}catch(e){}
     if(!en)return;var d=document,q=function(s){return d.querySelector(s)};
     d.documentElement.lang='en';d.title='Page not found · Diana, digital designer';
-    q('a[aria-label]').setAttribute('aria-label','Diana, home');q('a[aria-label]').href='en/';
+    q('a[aria-label]').setAttribute('aria-label','Diana, home');q('a[aria-label]').href='en/';d.querySelectorAll('img[alt]').forEach(function(i){i.alt='Di'});
     q('.f-name').textContent='page-404';q('.eyebrow').textContent='Error 404';
     q('h1').innerHTML='Nothing has <em>grown</em> here yet';
     q('.lead').textContent='Looks like the link is broken or the page has moved. Everything that’s grown from ideas is in the greenhouse.';
