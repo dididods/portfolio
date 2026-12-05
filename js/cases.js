@@ -168,7 +168,7 @@
   });
   const T = Object.assign({ species: 'Вид', gloss: 'укр.', study: ', навчальна робота', task: 'Задача', decisions: 'Рішення - і чому так',
     refused: 'Від чого відмовилась', result: 'Що це дає', projects: 'Проєкти', prev: 'Попередній проєкт', next: 'Наступний проєкт', close: 'Закрити',
-    top: 'Догори', dialog: 'Проєкт', open: (n) => `Відкрити проєкт «${n}»`, q: ['«', '»'] }, EN && EN.ui);
+    top: 'Догори', dialog: 'Проєкт', open: (n) => `Відкрити проєкт «${n}»`, q: ['«', '»'], by: '- ' }, EN && EN.ui);
 
   const grid = document.getElementById('pj-grid');
   if (!grid) return;
@@ -233,7 +233,7 @@
           ${parts}
           ${c.refused ? `<div class="cs__part"><h4>${T.refused}</h4><p>${esc(c.refused)}</p></div>` : ''}
           ${c.result ? `<div class="cs__part cs__part--result"><h4>${T.result}</h4><p>${esc(c.result).replace(/\n/g, '<br>')}</p></div>` : ''}
-          ${c.quote ? `<figure class="cs__quote"><blockquote>${T.q[0]}${esc(c.quote.text)}${T.q[1]}</blockquote><figcaption>- ${esc(c.quote.who)}</figcaption></figure>` : ''}
+          ${c.quote ? `<figure class="cs__quote"><blockquote>${T.q[0]}${esc(c.quote.text)}${T.q[1]}</blockquote><figcaption>${T.by}${esc(c.quote.who)}</figcaption></figure>` : ''}
           ${c.link ? `<a class="btn btn--ghost cs__link" href="${c.link.href}" target="_blank" rel="noopener">${esc(c.link.label)} ↗</a>` : ''}
         </div>
         <div class="cs__gallery">${(c.gallery || []).map(fig).join('')}</div>
