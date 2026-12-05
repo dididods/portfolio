@@ -209,6 +209,15 @@ a { color: inherit; }
 .mk-box b:nth-child(3) { left: -3px; bottom: -3px; } .mk-box b:nth-child(4) { right: -3px; bottom: -3px; }
 :is([data-logo="boxed"], [data-logo="escape"]) .nav__logo { padding: 0 .3em; }
 
+/* перемикач мови UA / EN (посилання на іншу мовну версію) */
+.lang {
+  margin-left: auto; display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--glass); color: var(--ink); font-weight: 700; font-size: .78rem; letter-spacing: .06em;
+  text-decoration: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: border-color .25s;
+}
+.lang:hover { border-color: var(--tool); }
+.lang + .theme { margin-left: 0; }
+@media (min-width: 960px) { .lang { margin-left: 0; } }
 /* перемикач теми */
 .theme {
   margin-left: auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;

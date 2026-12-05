@@ -61,6 +61,10 @@
       good: 'Кнопка - <b>кінець шляху</b>, і слово на ній каже, що станеться.',
       why: '<b>«Натисни тут»</b> - а що далі? Спершу шлях, потім кнопка.' },
   ];
+  /* англійська сторінка: js/grow-en.js (window.GROW_EN) - тексти поверх українських */
+  const GE = window.GROW_EN || {};
+  if (GE.B) B.forEach((b) => Object.assign(b, GE.B[b.id]));
+  const tr = (k, ua, ...a) => { const v = (GE.t || {})[k]; return v == null ? ua : typeof v === 'function' ? v(...a) : v; };
   const byId = Object.fromEntries(B.map((b) => [b.id, b]));
   /* порядок плашок у панелі - навмисно не правильний */
   const TRAY = ['cta', 'trust', 'hero', 'pain', 'structure', 'path', 'offer'];
@@ -80,10 +84,10 @@
   }).join('');
 
   const site = $('.g-site');
-  site.innerHTML = B.map((b) => `<div class="g-blk g-blk--${b.id}" data-id="${b.id}" role="button" tabindex="-1" aria-label="${b.name}: прибрати з макета">
+  site.innerHTML = B.map((b) => `<div class="g-blk g-blk--${b.id}" data-id="${b.id}" role="button" tabindex="-1" aria-label="${tr('remove', b.name + ': прибрати з макета', b.name)}">
       <div class="g-ok">${b.ok}</div><div class="g-bad">${b.bad || b.ok}</div>
       <span class="g-sel" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
-      <span class="g-pin" aria-hidden="true">Ді</span>
+      <span class="g-pin" aria-hidden="true">${tr('pin', 'Ді')}</span>
     </div>`).join('');
 
   const blk = (id) => site.querySelector(`.g-blk[data-id="${id}"]`);
@@ -141,7 +145,7 @@
     layers.innerHTML = placed.length
       ? placed.slice().sort((a, b) => byId[a].pos - byId[b].pos).map((id) =>
           `<li class="${id === lastId ? 'is-sel' : ''} ${isOk(id) ? '' : 'is-broken'}">${svg(byId[id].ic)}${byId[id].name}</li>`).join('')
-      : '<li class="g-layers__empty">Поки порожньо</li>';
+      : `<li class="g-layers__empty">${tr('empty', 'Поки порожньо')}</li>`;
 
     const done = placed.length === B.length;
     const allOk = done && placed.every(isOk);
@@ -154,13 +158,13 @@
   function showVerdict(done, allOk) {
     if (!done) { verdict.hidden = true; closed = false; return; }
     const bad = placed.filter((id) => !isOk(id)).length;
-    $('.g-verdict__tag').textContent = allOk ? 'Сайт виріс' : `Беліберда · ${bad} з 7 блоків не на місці`;
+    $('.g-verdict__tag').textContent = allOk ? tr('tagOk', 'Сайт виріс') : tr('tagBad', `Беліберда · ${bad} з 7 блоків не на місці`, bad);
     $('.g-verdict__title').textContent = allOk
-      ? '7 рішень - і кожен блок знає, навіщо він тут.'
-      : 'Блоки ті самі. Але без логіки вони не продають.';
+      ? tr('titleOk', '7 рішень - і кожен блок знає, навіщо він тут.')
+      : tr('titleBad', 'Блоки ті самі. Але без логіки вони не продають.');
     $('.g-verdict__text').textContent = allOk
-      ? 'Це й є дизайн: спершу мислення, потім пікселі. Красиву картинку може зробити будь-хто - сайт, що веде до заявки, треба продумати.'
-      : 'Так виходить, коли сайт «пишуть у Claude» чи склеюють з трьох картинок: усе є, а людина не розуміє, що тут для неї і що робити далі. Виходить якась беліберда.';
+      ? tr('textOk', null) || 'Це й є дизайн: спершу мислення, потім пікселі. Красиву картинку може зробити будь-хто - сайт, що веде до заявки, треба продумати.'
+      : tr('textBad', null) || 'Так виходить, коли сайт «пишуть у Claude» чи склеюють з трьох картинок: усе є, а людина не розуміє, що тут для неї і що робити далі. Виходить якась беліберда.';
     $('.g-verdict [data-act="replay"]').hidden = allOk;
     const appear = verdict.hidden && !closed;
     verdict.hidden = closed;
@@ -198,15 +202,15 @@
     else setSay(b.why, true);
     if (placed.length === B.length) {
       const bad = placed.filter((x) => !isOk(x)).length;
-      if (!bad) later(() => app.dataset.state === 'grown' && setSay('<b>Сайт виріс.</b> Кожен блок стоїть на своєму місці, бо спершу було рішення, а потім картинка.'), reduce ? 0 : 1600);
-      else setSay(`${isOk(id) ? '' : b.why + ' '}Разом кривих блоків: <b>${bad}</b>. Тапни кривий, щоб прибрати, або натисни «Показати, як думає дизайнер».`, true);
+      if (!bad) later(() => app.dataset.state === 'grown' && setSay(tr('grown', null) || '<b>Сайт виріс.</b> Кожен блок стоїть на своєму місці, бо спершу було рішення, а потім картинка.'), reduce ? 0 : 1600);
+      else setSay(tr('mess', null, isOk(id) ? '' : b.why + ' ', bad) || `${isOk(id) ? '' : b.why + ' '}Разом кривих блоків: <b>${bad}</b>. Тапни кривий, щоб прибрати, або натисни «Показати, як думає дизайнер».`, true);
     }
   }
 
   function remove(id) {
     placed = placed.filter((x) => x !== id);
     render(null);
-    setSay(`Прибрано: <b>${byId[id].name}</b>. Постав знову - у кращий момент.`);
+    setSay(tr('removed', `Прибрано: <b>${byId[id].name}</b>. Постав знову - у кращий момент.`, byId[id].name));
   }
 
   function toggle(id) {
@@ -223,7 +227,7 @@
     B.forEach((b) => blk(b.id).style.removeProperty('order'));
     render(null);
     lock(false);
-    if (msg) setSay('З чого почав би дизайнер?<br> Спробуй - помилитись тут можна.');
+    if (msg) setSay(tr('start', 'З чого почав би дизайнер?<br> Спробуй - помилитись тут можна.'));
   }
 
   function lock(on) {
@@ -242,13 +246,13 @@
     placed = [];
     lock(true);
     showFrame();
-    setSay('Генерую... <b>усі блоки одразу</b>, без жодного питання про клієнта.');
+    setSay(tr('gen', 'Генерую... <b>усі блоки одразу</b>, без жодного питання про клієнта.'));
     const step = reduce ? 0 : 260;
     order.forEach((id, i) => later(() => {
       add(id, true);
       if (i === order.length - 1) {
         lock(false);
-        setSay('Готово за 5 секунд. Подивись на коментарі - <b>чому кожен кривий блок не працює</b>. Тапни блок, щоб прибрати його.', true);
+        setSay(tr('genDone', null) || 'Готово за 5 секунд. Подивись на коментарі - <b>чому кожен кривий блок не працює</b>. Тапни блок, щоб прибрати його.', true);
       }
     }, step * (i + 1)));
   }
@@ -271,17 +275,17 @@
   function clearHint() { hinted?.classList.remove('is-hint'); hinted = null; }
   function hint() {
     clearHint();
-    if (placed.length === B.length) { setSay('Усі рішення на полі. Тапни блок, щоб прибрати його, або почни знову.'); return; }
+    if (placed.length === B.length) { setSay(tr('full', 'Усі рішення на полі. Тапни блок, щоб прибрати його, або почни знову.')); return; }
     const broken = placed.find((id) => !isOk(id));
     if (broken) {
-      setSay(`Спершу прибери криве: <b>${byId[broken].name}</b> стоїть раніше, ніж те, від чого залежить. Тапни його на макеті.`, true);
+      setSay(tr('broken', null, byId[broken].name) || `Спершу прибери криве: <b>${byId[broken].name}</b> стоїть раніше, ніж те, від чого залежить. Тапни його на макеті.`, true);
       return;
     }
     const next = RIGHT.find((id) => !placed.includes(id) && byId[id].deps.every((d) => placed.includes(d)));
     hinted = chip(next);
     hinted.classList.add('is-hint');
     hinted.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
-    setSay(`Підказка: зараз саме час для «<b>${byId[next].name}</b>».`);
+    setSay(tr('hint', `Підказка: зараз саме час для «<b>${byId[next].name}</b>».`, byId[next].name));
   }
 
   /* ---------- події ---------- */

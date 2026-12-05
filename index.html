@@ -10,9 +10,14 @@
   <!-- підтвердження власності сайту в Google Search Console - не видаляти -->
   <meta name="google-site-verification" content="1O0A3ecJhuumTCslSTz07cPPdu7BZh-Bs2LQ_JVenzw">
   <link rel="canonical" href="https://dididods.github.io/portfolio/">
+  <!-- мовні версії: англійська - en/index.html, збирає tools/build_en.py -->
+  <link rel="alternate" hreflang="uk" href="https://dididods.github.io/portfolio/">
+  <link rel="alternate" hreflang="en" href="https://dididods.github.io/portfolio/en/">
+  <link rel="alternate" hreflang="x-default" href="https://dididods.github.io/portfolio/">
   <!-- прев'ю посилання в Telegram, Threads, Instagram, Viber... -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="uk_UA">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Діана · digital designer">
   <meta property="og:title" content="Діана · digital designer - Ідеям потрібна форма">
   <meta property="og:description" content="Проєктую сайти й цифрові продукти для тих, хто запускається або росте. Перші 10 розборів ідей - безкоштовно.">
@@ -30,14 +35,16 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-italic-cyrillic.woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=2">
   <link rel="preload" as="image" href="assets/diana.webp" type="image/webp" fetchpriority="high">
-  <link rel="preload" as="script" href="js/main.js?v=116">
-  <link rel="stylesheet" href="css/style.css?v=124">
+  <link rel="preload" as="script" href="js/main.js?v=117">
+  <link rel="stylesheet" href="css/style.css?v=125">
   <link rel="stylesheet" href="css/grow.css?v=6">
   <link rel="stylesheet" href="css/about.css?v=5">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <script>(function(r){r.classList.add('js');var t='';try{t=localStorage.getItem('theme')}catch(e){}r.dataset.palette=t==='sage'?'sage':'orchid';r.dataset.logo='dot';r.dataset.tools='pink'})(document.documentElement)</script>
+  <!-- хто раніше обрав англійську - одразу на /en/ (лише при вході ззовні, не з самого сайту) -->
+  <script id="lang-redirect">try{if(localStorage.getItem('lang')==='en'&&document.referrer.indexOf(location.host)<0)location.replace('en/'+location.hash)}catch(e){}</script>
 </head>
 <body>
 
@@ -73,6 +80,7 @@
       <a href="#grow">Як&nbsp;виростає сайт</a>
       <a href="#about">Про&nbsp;мене</a>
     </nav>
+    <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
     <button class="theme" type="button" aria-label="Увімкнути світлу тему" title="Світла / темна тема">
       <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
@@ -451,11 +459,11 @@
   <button class="to-top" type="button" aria-label="Догори"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
   <!-- main.js першим: він показує перший екран (відкладені скрипти виконуються по черзі) -->
-  <script src="js/main.js?v=116" defer></script>
-  <script src="js/cases.js?v=11" defer></script>
-  <script src="js/grow.js?v=5" defer></script>
-  <script src="js/about.js?v=7" defer></script>
-  <script src="js/bugs.js?v=5" defer></script>
+  <script src="js/main.js?v=117" defer></script>
+  <script src="js/cases.js?v=12" defer></script>
+  <script src="js/grow.js?v=6" defer></script>
+  <script src="js/about.js?v=8" defer></script>
+  <script src="js/bugs.js?v=6" defer></script>
   <script src="js/analytics.js?v=1" defer></script>
 </body>
 </html>

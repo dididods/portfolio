@@ -41,7 +41,7 @@
     // курсор співавтора на лапках з підписом
     cursor: `<svg viewBox="0 0 34 34">${legs(14, 19, 24, 6, 6, '#F2EEE4')}
       <path d="M11 4v22l6-5 4 8 3.4-1.6-4-7.8 7.6-.6z" fill="#E5007A" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" transform="rotate(-8 17 17)"/>
-      <rect x="21" y="27" width="15" height="8" rx="2.5" fill="#E5007A"/><text x="28.5" y="33" font-size="5.6" font-family="Manrope,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">Ді</text></svg>`,
+      <rect x="21" y="27" width="15" height="8" rx="2.5" fill="#E5007A"/><text x="28.5" y="33" font-size="5.6" font-family="Manrope,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">${document.documentElement.lang === 'en' ? 'Di' : 'Ді'}</text></svg>`,
     // жук-Перо: перо Figma як тіло
     pen: `<svg viewBox="0 0 34 34">${legs(13, 18, 23, 7, 7, '#F2EEE4')}
       <g class="ant"><path d="M15 6 13 2M19 6l2-4" stroke="#F2EEE4" stroke-width="1.3" stroke-linecap="round"/></g>
@@ -117,7 +117,7 @@
 
   const bugs = all.map((k, n) => {
     const el = document.createElement('div');
-    el.className = 'bug bug--' + k; el.title = 'Жучок-інструмент';
+    el.className = 'bug bug--' + k; el.title = document.documentElement.lang === 'en' ? 'Tool bug' : 'Жучок-інструмент';
     el.innerHTML = KINDS[k] + '<span class="bug-sel"><b></b><b></b><b></b><b></b></span>';
     el.style.display = 'none';
     box.appendChild(el);

@@ -1,7 +1,8 @@
 /* Проєкти: картки-«види» і вікно проєкту.
    Тексти - з content/keisy.md (версія 2, 01.12). Додати проєкт = додати об'єкт у CASES. */
 (() => {
-  const P = 'assets/projects/';
+  const R = document.documentElement.dataset.root || '';   /* на /en/ - '../' */
+  const P = R + 'assets/projects/';
   const CASES = [
     {
       id: 'zaklady', color: '#E8742B', show: { k: 'dp', desk: P + 'zaklady/zaklady-blok-hero-kartka.webp', phone: P + 'zaklady/zaklady-phone-1-kartka.webp' }, name: 'Заклади під ключ', latin: 'Clavis culinaria', ua: 'Ключ кулінарний',
@@ -156,6 +157,19 @@
     },
   ];
 
+  /* англійська сторінка: js/cases-en.js (window.CASES_EN) - тексти поверх українських */
+  const EN = window.CASES_EN;
+  if (EN) CASES.forEach((c) => {
+    const e = EN.cases[c.id];
+    if (!e) return;
+    const { caps, ...rest } = e;
+    Object.assign(c, rest);
+    if (caps) c.gallery.forEach((g, i) => { if (caps[i] != null) g.cap = caps[i]; });
+  });
+  const T = Object.assign({ species: 'Вид', gloss: 'укр.', study: ', навчальна робота', task: 'Задача', decisions: 'Рішення - і чому так',
+    refused: 'Від чого відмовилась', result: 'Що це дає', projects: 'Проєкти', prev: 'Попередній проєкт', next: 'Наступний проєкт', close: 'Закрити',
+    top: 'Догори', dialog: 'Проєкт', open: (n) => `Відкрити проєкт «${n}»`, q: ['«', '»'] }, EN && EN.ui);
+
   const grid = document.getElementById('pj-grid');
   if (!grid) return;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -168,12 +182,12 @@
     return `<span class="pd pd--desk"><i></i><img src="${sh.desk}" alt="" loading="lazy"></span><span class="pd pd--card"><img src="${sh.b}" alt="" loading="lazy"></span>`;
   };
   grid.innerHTML = CASES.map((c, i) => `
-    <button class="pc" type="button" data-i="${i}" style="--c:${c.color}" aria-label="Відкрити проєкт «${esc(c.name)}»">
+    <button class="pc" type="button" data-i="${i}" style="--c:${c.color}" aria-label="${esc(T.open(c.name))}">
       <span class="pc__dome" aria-hidden="true"><span class="pc__glow"></span></span>
-      <img class="pc__base" src="assets/projects/jar-base.webp" alt="" width="800" height="318" loading="lazy">
+      <img class="pc__base" src="${R}assets/projects/jar-base.webp" alt="" width="800" height="318" loading="lazy">
       <span class="pc__scene" aria-hidden="true">${scene(c.show)}</span>
-      <img class="pc__glass" src="assets/projects/jar-glass.webp" alt="" width="760" height="1096" loading="lazy">
-      <span class="pc__tag" aria-hidden="true"><span class="pc__tag-h">Вид · ${esc(c.type)}</span><span class="pc__latin">${esc(c.latin)}</span></span>
+      <img class="pc__glass" src="${R}assets/projects/jar-glass.webp" alt="" width="760" height="1096" loading="lazy">
+      <span class="pc__tag" aria-hidden="true"><span class="pc__tag-h">${T.species} · ${esc(c.type)}</span><span class="pc__latin">${esc(c.latin)}</span></span>
       <span class="pc__foot">
         <span class="pc__name">${esc(c.name)}</span>
         <span class="pc__who">${esc(c.who)}</span>
@@ -184,7 +198,7 @@
   /* ---------- вікно проєкту ---------- */
   const dlg = document.createElement('dialog');
   dlg.className = 'cs';
-  dlg.setAttribute('aria-label', 'Проєкт');
+  dlg.setAttribute('aria-label', T.dialog);
   document.body.appendChild(dlg);
   let cur = 0;
   const fig = (g) => {
@@ -202,30 +216,30 @@
     dlg.style.setProperty('--c', c.color);
     dlg.innerHTML = `
       <div class="cs__bar">
-        <span class="cs__count label">Проєкти</span>
+        <span class="cs__count label">${T.projects}</span>
         <div class="cs__nav">
-          <button class="cs__btn" type="button" data-go="-1" aria-label="Попередній проєкт"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <button class="cs__btn" type="button" data-go="1" aria-label="Наступний проєкт"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-          <button class="cs__btn cs__close" type="button" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <button class="cs__btn" type="button" data-go="-1" aria-label="${T.prev}"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="cs__btn" type="button" data-go="1" aria-label="${T.next}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="cs__btn cs__close" type="button" aria-label="${T.close}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
       </div>
       <div class="cs__body">
         <div class="cs__info">
-          <div class="cs__tag"><span class="label">Вид · ${esc(c.type)}</span><p class="cs__latin">${esc(c.latin)}</p><p class="cs__ua">укр. ${esc(c.ua)}</p></div>
+          <div class="cs__tag"><span class="label">${T.species} · ${esc(c.type)}</span><p class="cs__latin">${esc(c.latin)}</p><p class="cs__ua">${T.gloss} ${esc(c.ua)}</p></div>
           <h3 class="cs__title${/\S{14,}/.test(c.name) ? ' cs__title--long' : ''}">${esc(c.name)}</h3>
-          <p class="cs__who">${esc(c.type)}${c.study ? ', навчальна робота' : ''} · ${esc(c.who)}</p>
-          ${c.task ? `<div class="cs__part"><h4>${esc(c.taskTitle || 'Задача')}</h4><p>${esc(c.task)}</p></div>` : ''}
-          ${dec ? `<div class="cs__part"><h4>Рішення - і чому так</h4><ul class="cs__list">${dec}</ul></div>` : ''}
+          <p class="cs__who">${esc(c.type)}${c.study ? T.study : ''} · ${esc(c.who)}</p>
+          ${c.task ? `<div class="cs__part"><h4>${esc(c.taskTitle || T.task)}</h4><p>${esc(c.task)}</p></div>` : ''}
+          ${dec ? `<div class="cs__part"><h4>${T.decisions}</h4><ul class="cs__list">${dec}</ul></div>` : ''}
           ${parts}
-          ${c.refused ? `<div class="cs__part"><h4>Від чого відмовилась</h4><p>${esc(c.refused)}</p></div>` : ''}
-          ${c.result ? `<div class="cs__part cs__part--result"><h4>Що це дає</h4><p>${esc(c.result).replace(/\n/g, '<br>')}</p></div>` : ''}
-          ${c.quote ? `<figure class="cs__quote"><blockquote>«${esc(c.quote.text)}»</blockquote><figcaption>- ${esc(c.quote.who)}</figcaption></figure>` : ''}
+          ${c.refused ? `<div class="cs__part"><h4>${T.refused}</h4><p>${esc(c.refused)}</p></div>` : ''}
+          ${c.result ? `<div class="cs__part cs__part--result"><h4>${T.result}</h4><p>${esc(c.result).replace(/\n/g, '<br>')}</p></div>` : ''}
+          ${c.quote ? `<figure class="cs__quote"><blockquote>${T.q[0]}${esc(c.quote.text)}${T.q[1]}</blockquote><figcaption>- ${esc(c.quote.who)}</figcaption></figure>` : ''}
           ${c.link ? `<a class="btn btn--ghost cs__link" href="${c.link.href}" target="_blank" rel="noopener">${esc(c.link.label)} ↗</a>` : ''}
         </div>
         <div class="cs__gallery">${(c.gallery || []).map(fig).join('')}</div>
       </div>
-      <button class="cs__next" type="button" data-go="1"><span class="label">Наступний проєкт</span><b>${esc(CASES[(cur + 1) % CASES.length].name)}</b></button>`;
-    dlg.insertAdjacentHTML('beforeend', '<button class="to-top" type="button" aria-label="Догори"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>');
+      <button class="cs__next" type="button" data-go="1"><span class="label">${T.next}</span><b>${esc(CASES[(cur + 1) % CASES.length].name)}</b></button>`;
+    dlg.insertAdjacentHTML('beforeend', '<button class="to-top" type="button" aria-label="' + T.top + '"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>');
     dlg.scrollTop = 0;
     watchVideos();
   };

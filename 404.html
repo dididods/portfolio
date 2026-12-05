@@ -135,5 +135,15 @@
       </div>
     </div>
   </main>
+  <!-- англійська 404: адреса під /portfolio/en/ або людина обрала EN на сайті -->
+  <script>(function(){var en=/\/en(\/|$)/.test(location.pathname);try{en=en||localStorage.getItem('lang')==='en'}catch(e){}
+    if(!en)return;var d=document,q=function(s){return d.querySelector(s)};
+    d.documentElement.lang='en';d.title='Page not found · Diana, digital designer';
+    q('a[aria-label]').setAttribute('aria-label','Diana, home');q('a[aria-label]').href='en/';
+    q('.f-name').textContent='page-404';q('.eyebrow').textContent='Error 404';
+    q('h1').innerHTML='Nothing has <em>grown</em> here yet';
+    q('.lead').textContent='Looks like the link is broken or the page has moved. Everything that’s grown from ideas is in the greenhouse.';
+    var b=d.querySelectorAll('.actions a');b[0].textContent='Back to the greenhouse';b[0].href='en/';b[1].textContent='Message me on Telegram';
+  })()</script>
 </body>
 </html>

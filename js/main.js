@@ -13,10 +13,13 @@
     root.dataset.palette = t;
     const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
-    themeBtn?.setAttribute('aria-label', t === 'sage' ? 'Увімкнути темну тему' : 'Увімкнути світлу тему');
+    const en = document.documentElement.lang === 'en';
+    themeBtn?.setAttribute('aria-label', t === 'sage' ? (en ? 'Switch to dark theme' : 'Увімкнути темну тему') : (en ? 'Switch to light theme' : 'Увімкнути світлу тему'));
     if (!still) store('theme', t);
   };
   themeBtn?.addEventListener('click', () => setTheme(root.dataset.palette === 'sage' ? 'orchid' : 'sage'));
+  /* перемикач мови: запам'ятати вибір (на українській сторінці inline-скрипт у head веде на /en/, якщо обрано англійську) */
+  document.querySelector('.lang')?.addEventListener('click', (e) => { try { localStorage.setItem('lang', e.currentTarget.hreflang === 'en' ? 'en' : 'uk'); } catch (_) {} });
   setTheme(read('theme') === 'sage' || (still && /sage/.test(location.search)) ? 'sage' : 'orchid');
 
   /* ---------- Тест: знак логотипа й акцент темної теми ---------- */
