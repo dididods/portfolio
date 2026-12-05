@@ -6,6 +6,7 @@
   const msg = form.querySelector('.ab-form__msg');
   const btn = form.querySelector('.ab-form__btn');
   const endpoint = form.dataset.endpoint;
+  const born = Date.now();   /* обробник відсіює «заповнено за мить» - так роблять боти */
 
   const OK = 'Ідея вже в мене. Напишу в Telegram, щойно розберу - зазвичай того ж дня.';
   const ERR = 'Не вдалося надіслати. Спробуй ще раз або напиши напряму в Telegram <a href="https://t.me/thisisdi" target="_blank" rel="noopener">@thisisdi</a>.';
@@ -75,7 +76,7 @@
       const r = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idea, contact: pretty(contact), page: location.href }),
+        body: JSON.stringify({ idea, contact: pretty(contact), page: location.href, hp: form.website.value, t: Date.now() - born }),
       });
       if (!r.ok) throw new Error(r.status);
       form.classList.add('is-sent');
