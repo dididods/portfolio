@@ -249,6 +249,7 @@
   const show = () => {
     if (!dlg.open) {
       shownAt = performance.now(); dlg.showModal(); document.documentElement.classList.add('cs-open');
+      dlg.scrollTop = 0;   /* закрите вікно не прокручується, тож скидаємо вже відкрите - інакше новий проєкт почнеться з місця, де дочитали попередній */
       history.pushState({ cs: 1 }, '');   /* «Назад» закриє опис, а не виведе із сайту */
     }
   };
