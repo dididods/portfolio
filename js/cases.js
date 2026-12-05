@@ -18,7 +18,7 @@
       link: { href: 'https://dididods.github.io/zaklady-pid-kliuch/', label: 'Відкрити сайт' },
       gallery: [
         { t: 'video', src: P + 'zaklady/zaklady-intro.mp4', poster: P + 'zaklady/zaklady-intro-poster.webp', cap: 'Перший екран: клош піднімається - і заклади подано на підносі, на кожен можна натиснути' },
-        { t: 'wide', src: P + 'zaklady/zaklady-v-komu.webp', cap: '«З чого ви починаєте?» - чотири ситуації, людина впізнає себе' },
+        { t: 'wide', src: P + 'zaklady/zaklady-v-komu.webp', cap: '«З чого ви починаєте?» - чотири ситуації, людина впізнає себе' },
         { t: 'phones', src: [P + 'zaklady/zaklady-t-hero.webp', P + 'zaklady/zaklady-t-komu.webp', P + 'zaklady/zaklady-t-kalkuliator.webp'], cap: 'Мобільна версія' },
         { t: 'wide', src: P + 'zaklady/zaklady-v-shef.webp', cap: 'Спершу шеф - людина, яка відповідає за результат' },
         { t: 'pair', src: [P + 'zaklady/zaklady-v-shary-1.webp', P + 'zaklady/zaklady-v-shary-2.webp'], cap: 'Послуги шарами: від приміщення до запуску заклад «добудовується»' },
@@ -68,7 +68,7 @@
     },
     {
       id: 'zarizh', color: '#F2C230', show: { k: 'pp', a: P + 'zarizh/zarizh-mobile-start-kartka.webp', b: P + 'zarizh/zarizh-kartka-1-kartka.webp' }, name: 'Кого сьогодні заріжемо?', latin: 'Pullus ferox', ua: 'Курча небезпечне',
-      type: 'Інтерактив', who: 'гра для сторіс · Interactive concepts №1',
+      type: 'Інтерактив', who: 'гра для сторіс · Interactive concepts №1',
       cover: P + 'zarizh/zarizh-kartka-1.webp', pos: '50% 30%',
       taskTitle: 'Що стоїть за ним',
       task: 'Пишеш, що бісить, - пухнасте курча розрізає це слово, а ти забираєш картку для сторіс.',
@@ -77,7 +77,7 @@
         ['Болі замовника, а не дизайнера.', '«Ідея третій рік у нотатках» приводить клієнтів, «правки» - колег.'],
         ['Гра закінчується офером.', 'Картка → «Решту проблем заріжемо разом» → Telegram.'],
       ],
-      result: 'Рекламу, якою діляться самі: картка про людину, а нік - мій.',
+      result: 'Рекламу, якою діляться самі: картка про людину, а нік - мій.',
       link: { href: 'https://dididods.github.io/zarizh/', label: 'Спробувати гру' },
       gallery: [
         { t: 'phones', src: [P + 'zarizh/zarizh-mobile-start.webp', P + 'zarizh/zarizh-mobile-rozriz.webp', P + 'zarizh/zarizh-mobile-rezultat.webp'], cap: 'Пишеш → курча ріже → забираєш картку' },
@@ -125,7 +125,7 @@
     },
     {
       id: 'gaid', color: '#A889F0', show: { k: 'sp', desk: P + 'gaid/gaid-rozvorot-1-kartka.webp' }, name: 'АстроПодаруночки', latin: 'Donum astrale', ua: 'Подарунок зоряний',
-      type: 'Гайд', who: 'як обрати подарунок за натальною картою',
+      type: 'Гайд', who: 'як обрати подарунок за натальною картою',
       cover: P + 'gaid/gaid-rozvorot-1.webp',
       task: 'Складну тему подати так, щоб нею скористались за 5 хвилин.',
       decisions: [

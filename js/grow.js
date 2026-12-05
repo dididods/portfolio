@@ -223,7 +223,7 @@
     B.forEach((b) => blk(b.id).style.removeProperty('order'));
     render(null);
     lock(false);
-    if (msg) setSay('З чого почав би дизайнер? Спробуй - помилитись тут можна.');
+    if (msg) setSay('З чого почав би дизайнер? Спробуй - помилитись тут можна.');
   }
 
   function lock(on) {
