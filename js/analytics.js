@@ -5,6 +5,7 @@
 
    Події (GA4 -> Звіти -> Залучення -> Події; у Clarity - фільтр «Custom events»):
      tg_click       натиснули Telegram          place: nav | hero | grow | about | hire
+     wa_click       натиснули WhatsApp (лише /en/) place
      social_click   Instagram / Threads          network
      project_open   відкрили проєкт              project
      project_link   «Відкрити сайт» у проєкті    project
@@ -57,6 +58,7 @@
     if (a) {
       const h = a.href;
       if (/t\.me\//.test(h)) track('tg_click', { place: placeOf(a) });
+      else if (/wa\.me\//.test(h)) track('wa_click', { place: placeOf(a) });
       else if (/instagram\.com/.test(h)) track('social_click', { network: 'instagram' });
       else if (/threads\.(net|com)/.test(h)) track('social_click', { network: 'threads' });
       else if (a.classList.contains('cs__link')) track('project_link', { project: a.closest('dialog')?.querySelector('.cs__title')?.textContent.trim() || h.replace(/^https?:\/\/[^/]+\/|\/$/g, '') });
