@@ -5,7 +5,7 @@
 
    Події (GA4 -> Звіти -> Залучення -> Події; у Clarity - фільтр «Custom events»):
      tg_click       натиснули Telegram          place: nav | hero | grow | about | hire
-     wa_click       натиснули WhatsApp (лише /en/) place
+     wa_click       натиснули WhatsApp            place
      social_click   Instagram / Threads          network
      project_open   відкрили проєкт              project
      project_link   «Відкрити сайт» у проєкті    project
