@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uk" data-palette="orchid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- сторінка написана вручну (7.12); пара: en/privacy.html - міняти обидві -->
+  <title>Конфіденційність · Діана - digital designer</title>
+  <meta name="description" content="Які дані збирає сайт-портфоліо Діани, навіщо, і як змінити вибір щодо аналітики.">
+  <meta name="theme-color" content="#0E2219">
+  <link rel="canonical" href="https://dididods.github.io/portfolio/privacy.html">
+  <link rel="alternate" hreflang="uk" href="https://dididods.github.io/portfolio/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://dididods.github.io/portfolio/en/privacy.html">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/fonts.css?v=1">
+  <script>(function(r){var t='';try{t=localStorage.getItem('theme')}catch(e){}r.dataset.palette=t==='sage'?'sage':'orchid'})(document.documentElement)</script>
+  <style>
+    :root {
+      --bg: #0E2219; --bg-deep: #08150F; --ink: #F2EEE4; --ink-soft: rgba(242,238,228,.72); --ink-faint: rgba(242,238,228,.45);
+      --line: rgba(242,238,228,.14); --accent: #FF7AB8; --accent-ink: #2A0A1E; --sage: #62A391;
+    }
+    [data-palette="sage"] {
+      --bg: #DCE3D4; --bg-deep: #C1CCB5; --ink: #10291D; --ink-soft: rgba(16,41,29,.74); --ink-faint: rgba(16,41,29,.52);
+      --line: rgba(16,41,29,.16); --accent: #E5007A; --accent-ink: #fff; --sage: #376E61;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { background: var(--bg); }
+    body { min-height: 100svh; color: var(--ink); font: 400 1rem/1.65 Manrope, system-ui, sans-serif;
+      background: radial-gradient(60% 40% at 90% 0%, color-mix(in srgb, var(--sage) 18%, transparent), transparent 70%), var(--bg); }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(20px, 4vw, 48px); }
+    header img { display: block; width: calc(66px * 258 / 196); height: auto; margin: calc(-2px - 66px * 31 / 196) calc(-66px * 31 / 196); }
+    [data-palette="sage"] .logo-dark, .logo-light { display: none; }
+    [data-palette="sage"] .logo-light { display: block; }
+    .lang { min-width: 44px; min-height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--ink); font: 700 .8rem/1 Manrope, sans-serif; letter-spacing: .06em; text-decoration: none; }
+    main { max-width: 44rem; margin: 0 auto; padding: 24px 20px 72px; }
+    .eyebrow { font: 600 .78rem/1 Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+    h1 { margin: 16px 0 12px; font: 500 clamp(2rem, 6vw, 3rem)/1.1 Unbounded, sans-serif; letter-spacing: -.02em; }
+    h1 em { font: italic 500 1.16em/1 'Cormorant Garamond', serif; color: var(--accent); letter-spacing: 0; }
+    .lead { color: var(--ink-soft); font-size: 1.05rem; }
+    h2 { margin: 2.6rem 0 .7rem; font: 500 1.15rem/1.3 Unbounded, sans-serif; }
+    p + p, ul + p, p + ul { margin-top: .8rem; }
+    ul { padding-left: 1.2rem; } li + li { margin-top: .35rem; }
+    li::marker { color: var(--accent); }
+    p, li { color: var(--ink-soft); } strong { color: var(--ink); font-weight: 600; }
+    a { color: var(--ink); text-underline-offset: 3px; }
+    code { font: 600 .9em Manrope, sans-serif; color: var(--ink); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.2rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent);
+      font: 700 .95rem/1 Manrope, sans-serif; text-decoration: none; cursor: pointer; }
+    .btn:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+    .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .updated { margin-top: 3rem; font-size: .85rem; color: var(--ink-faint); }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./" aria-label="Діана, на головну">
+      <img class="logo-dark" src="assets/logo-dark.webp" alt="Ді" width="87" height="66">
+      <img class="logo-light" src="assets/logo-light.webp" alt="Ді" width="87" height="66">
+    </a>
+    <a class="lang" href="en/privacy.html" hreflang="en" lang="en">EN</a>
+  </header>
+  <main>
+    <p class="eyebrow">Конфіденційність</p>
+    <h1>Що&nbsp;відбувається з&nbsp;<em>даними</em></h1>
+    <p class="lead">Коротко: беру лише те, що&nbsp;потрібно, щоб тобі відповісти, і&nbsp;рахую відвідування, тільки якщо ти дозволиш.</p>
+
+    <h2>Хто відповідає</h2>
+    <p>Діана, digital designer, авторка цього сайту. Будь-яке питання про&nbsp;дані&nbsp;- у&nbsp;Telegram <a href="https://t.me/thisisdi" target="_blank" rel="noopener">@thisisdi</a>.</p>
+
+    <h2>Форма «Розкажи ідею»</h2>
+    <ul>
+      <li><strong>Що&nbsp;потрапляє до&nbsp;мене:</strong> текст ідеї, твій нік у&nbsp;Telegram або номер телефону, адреса сторінки, з&nbsp;якої надіслано.</li>
+      <li><strong>Як:</strong> заявка проходить через сервіс Cloudflare і&nbsp;приходить мені повідомленням у&nbsp;Telegram. На&nbsp;сайті й&nbsp;у&nbsp;Cloudflare вона не&nbsp;зберігається.</li>
+      <li><strong>Навіщо:</strong> тільки щоб відповісти й&nbsp;обговорити задум. Ні&nbsp;розсилок, ні&nbsp;передачі іншим людям чи&nbsp;компаніям.</li>
+      <li><strong>Видалити:</strong> напиши мені в&nbsp;Telegram, і&nbsp;я&nbsp;видалю листування та&nbsp;заявку.</li>
+    </ul>
+
+    <h2>Аналітика&nbsp;- лише з&nbsp;твоєї згоди</h2>
+    <p>Коли ти вперше заходиш, унизу з'являється плашка. Поки ти не&nbsp;натиснеш «Так», аналітика не&nbsp;вмикається і&nbsp;кукі не&nbsp;ставляться.</p>
+    <ul>
+      <li><strong>Google Analytics</strong>: скільки людей зайшло, звідки, що&nbsp;відкривали й&nbsp;натискали. IP-адреса скорочується.</li>
+      <li><strong>Microsoft Clarity</strong>: теплові карти й&nbsp;записи сесій&nbsp;- рух, прокрутка, натискання. Те, що&nbsp;ти пишеш у&nbsp;форму, Clarity не&nbsp;бачить: поля приховані.</li>
+      <li>Ці сервіси ставлять кукі (<code>_ga</code>, <code>_clck</code>, <code>_clsk</code>) і&nbsp;зберігають знеособлені дані на&nbsp;своїх серверах, зокрема поза Україною й&nbsp;ЄС, за&nbsp;своїми правилами.</li>
+    </ul>
+    <p>Передумала? Вибір можна змінити будь-коли. Після «Ні» кукі аналітики на&nbsp;цьому сайті стираються.</p>
+    <div class="actions"><button type="button" class="btn" data-consent-open>Змінити вибір щодо аналітики</button></div>
+
+    <h2>Що&nbsp;сайт пам'ятає сам</h2>
+    <p>У&nbsp;твоєму браузері зберігаються тема (темна чи&nbsp;світла), мова й&nbsp;твій вибір щодо аналітики. Це&nbsp;не&nbsp;кукі, і&nbsp;нікуди не&nbsp;надсилається.</p>
+
+    <h2>Хостинг і&nbsp;посилання</h2>
+    <p>Сайт розміщено на&nbsp;GitHub Pages: як&nbsp;будь-який хостинг, він технічно бачить запити до&nbsp;сторінок (наприклад, IP-адресу). Шрифти завантажуються з&nbsp;цього ж&nbsp;сайту, не&nbsp;з&nbsp;Google.</p>
+    <p>Telegram, WhatsApp, Instagram, Threads і&nbsp;сайти проєктів, на&nbsp;які я&nbsp;посилаюсь,&nbsp;- окремі сервіси з&nbsp;власними правилами.</p>
+
+    <p class="updated">Оновлено 7&nbsp;грудня 2026.</p>
+    <div class="actions"><a class="btn" href="./">← На&nbsp;головну</a></div>
+  </main>
+  <script src="js/analytics.js?v=5" defer></script>
+</body>
+</html>

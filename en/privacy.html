@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-palette="orchid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- сторінка написана вручну (7.12); пара: privacy.html у корені - міняти обидві -->
+  <title>Privacy · Diana, digital designer</title>
+  <meta name="description" content="What data Diana’s portfolio collects, why, and how to change your analytics choice.">
+  <meta name="theme-color" content="#0E2219">
+  <link rel="canonical" href="https://dididods.github.io/portfolio/en/privacy.html">
+  <link rel="alternate" hreflang="uk" href="https://dididods.github.io/portfolio/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://dididods.github.io/portfolio/en/privacy.html">
+  <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/fonts.css?v=1">
+  <script>(function(r){var t='';try{t=localStorage.getItem('theme')}catch(e){}r.dataset.palette=t==='sage'?'sage':'orchid'})(document.documentElement)</script>
+  <style>
+    :root {
+      --bg: #0E2219; --bg-deep: #08150F; --ink: #F2EEE4; --ink-soft: rgba(242,238,228,.72); --ink-faint: rgba(242,238,228,.45);
+      --line: rgba(242,238,228,.14); --accent: #FF7AB8; --accent-ink: #2A0A1E; --sage: #62A391;
+    }
+    [data-palette="sage"] {
+      --bg: #DCE3D4; --bg-deep: #C1CCB5; --ink: #10291D; --ink-soft: rgba(16,41,29,.74); --ink-faint: rgba(16,41,29,.52);
+      --line: rgba(16,41,29,.16); --accent: #E5007A; --accent-ink: #fff; --sage: #376E61;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { background: var(--bg); }
+    body { min-height: 100svh; color: var(--ink); font: 400 1rem/1.65 Manrope, system-ui, sans-serif;
+      background: radial-gradient(60% 40% at 90% 0%, color-mix(in srgb, var(--sage) 18%, transparent), transparent 70%), var(--bg); }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(20px, 4vw, 48px); }
+    header img { display: block; width: calc(66px * 258 / 196); height: auto; margin: calc(-2px - 66px * 31 / 196) calc(-66px * 31 / 196); }
+    [data-palette="sage"] .logo-dark, .logo-light { display: none; }
+    [data-palette="sage"] .logo-light { display: block; }
+    .lang { min-width: 44px; min-height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--ink); font: 700 .8rem/1 Manrope, sans-serif; letter-spacing: .06em; text-decoration: none; }
+    main { max-width: 44rem; margin: 0 auto; padding: 24px 20px 72px; }
+    .eyebrow { font: 600 .78rem/1 Manrope, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+    h1 { margin: 16px 0 12px; font: 500 clamp(2rem, 6vw, 3rem)/1.1 Unbounded, sans-serif; letter-spacing: -.02em; }
+    h1 em { font: italic 500 1.16em/1 'Cormorant Garamond', serif; color: var(--accent); letter-spacing: 0; }
+    .lead { color: var(--ink-soft); font-size: 1.05rem; }
+    h2 { margin: 2.6rem 0 .7rem; font: 500 1.15rem/1.3 Unbounded, sans-serif; }
+    p + p, ul + p, p + ul { margin-top: .8rem; }
+    ul { padding-left: 1.2rem; } li + li { margin-top: .35rem; }
+    li::marker { color: var(--accent); }
+    p, li { color: var(--ink-soft); } strong { color: var(--ink); font-weight: 600; }
+    a { color: var(--ink); text-underline-offset: 3px; }
+    code { font: 600 .9em Manrope, sans-serif; color: var(--ink); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.2rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent);
+      font: 700 .95rem/1 Manrope, sans-serif; text-decoration: none; cursor: pointer; }
+    .btn:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+    .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .updated { margin-top: 3rem; font-size: .85rem; color: var(--ink-faint); }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./" aria-label="Diana, home">
+      <img class="logo-dark" src="../assets/logo-dark.webp" alt="Ді" width="87" height="66">
+      <img class="logo-light" src="../assets/logo-light.webp" alt="Ді" width="87" height="66">
+    </a>
+    <a class="lang" href="../privacy.html" hreflang="uk" lang="uk">UA</a>
+  </header>
+  <main>
+    <p class="eyebrow">Privacy</p>
+    <h1>What happens to&nbsp;your <em>data</em></h1>
+    <p class="lead">In short: I&nbsp;only take what I&nbsp;need to&nbsp;reply to&nbsp;you, and I&nbsp;count visits only if you allow it.</p>
+
+    <h2>Who is responsible</h2>
+    <p>Diana, digital designer, the author of&nbsp;this site. Any question about your data: Telegram <a href="https://t.me/thisisdi" target="_blank" rel="noopener">@thisisdi</a>.</p>
+
+    <h2>The “Tell me your idea” form</h2>
+    <ul>
+      <li><strong>What I&nbsp;receive:</strong> your idea, your Telegram username or phone number, and the address of&nbsp;the page you sent it from.</li>
+      <li><strong>How:</strong> the request goes through Cloudflare and reaches me as&nbsp;a&nbsp;Telegram message. It is not stored on&nbsp;the site or in&nbsp;Cloudflare.</li>
+      <li><strong>Why:</strong> only to&nbsp;reply and discuss your idea. No newsletters, no sharing with other people or companies.</li>
+      <li><strong>Deletion:</strong> message me on&nbsp;Telegram and I’ll delete the request and our chat.</li>
+    </ul>
+
+    <h2>Analytics, only with your consent</h2>
+    <p>On&nbsp;your first visit, a&nbsp;small bar appears at&nbsp;the bottom. Until you click “Yes,” analytics stays off and no cookies are set.</p>
+    <ul>
+      <li><strong>Google Analytics</strong>: how many people visit, where they come from, what they open and click. IP addresses are shortened.</li>
+      <li><strong>Microsoft Clarity</strong>: heatmaps and session recordings (movement, scrolling, clicks). Clarity can’t see what you type into the form: the fields are masked.</li>
+      <li>These services set cookies (<code>_ga</code>, <code>_clck</code>, <code>_clsk</code>) and store anonymized data on&nbsp;their servers, including outside Ukraine and the EU, under their own policies.</li>
+    </ul>
+    <p>Changed your mind? You can change your choice anytime. After “No,” this site’s analytics cookies are deleted.</p>
+    <div class="actions"><button type="button" class="btn" data-consent-open>Change analytics choice</button></div>
+
+    <h2>What the site remembers on&nbsp;its own</h2>
+    <p>Your browser keeps your theme (dark or light), language, and analytics choice. These aren’t cookies and are never sent anywhere.</p>
+
+    <h2>Hosting and links</h2>
+    <p>The site is hosted on&nbsp;GitHub Pages. Like any host, it technically sees requests to&nbsp;its pages (for example, your IP address). Fonts load from this site, not from Google.</p>
+    <p>Telegram, WhatsApp, Instagram, Threads, and the project sites I&nbsp;link to&nbsp;are separate services with their own policies.</p>
+
+    <p class="updated">Updated December 7, 2026.</p>
+    <div class="actions"><a class="btn" href="./">← Back to&nbsp;home</a></div>
+  </main>
+  <script src="../js/analytics.js?v=5" defer></script>
+</body>
+</html>
