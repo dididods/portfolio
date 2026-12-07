@@ -7,6 +7,7 @@
      tg_click       натиснули Telegram          place: nav | hero | grow | about | hire
      wa_click       натиснули WhatsApp            place
      social_click   Instagram / Threads          network
+     form_cta       кнопка, що веде до форми     place (перший екран: «Обговорити задум»)
      project_open   відкрили проєкт              project
      project_link   «Відкрити сайт» у проєкті    project
      section_view   догорнули до блоку           section: projects | grow | about
@@ -61,6 +62,7 @@
       else if (/wa\.me\//.test(h)) track('wa_click', { place: placeOf(a) });
       else if (/instagram\.com/.test(h)) track('social_click', { network: 'instagram' });
       else if (/threads\.(net|com)/.test(h)) track('social_click', { network: 'threads' });
+      else if (a.getAttribute('href') === '#idea') track('form_cta', { place: placeOf(a) });
       else if (a.classList.contains('cs__link')) track('project_link', { project: a.closest('dialog')?.querySelector('.cs__title')?.textContent.trim() || h.replace(/^https?:\/\/[^/]+\/|\/$/g, '') });
     }
     const card = e.target.closest('.pc');
