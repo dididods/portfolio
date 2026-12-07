@@ -124,9 +124,11 @@
 }
 .ab-tg:hover { border-color: var(--ink-faint); background: var(--glass); }
 .ab-tg__ic svg { display: block; width: 19px; height: 19px; fill: var(--ink); }
-.ab-soc { margin: 0; font-size: .86rem; color: var(--ink-faint); }
-.ab-soc a { color: var(--ink-soft); text-underline-offset: 3px; }
-.ab-soc a:hover { color: var(--ink); }
+.ab-tg__ic--line svg { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ab-tg__ic--line .dot { fill: var(--ink); stroke: none; }
+/* 4 кнопки 2x2: Telegram, WhatsApp / Instagram, Threads */
+.ab-links { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; width: 100%; }
+.ab-links .ab-tg { padding: 0 .7rem; gap: .5rem; }
 .ab-sticker {
   margin: .4rem 0 0; max-width: 22rem; padding: .7rem .95rem;
   border: 1px dashed color-mix(in srgb, var(--tag-ink) 28%, transparent); border-radius: 6px;
